@@ -1,0 +1,330 @@
+import { Link } from 'react-router-dom'
+import { ArrowRight, BookOpen, CalendarDays, Church, Crown, MapPin, Music, Sparkles, Trophy, Bike, Waves, Coffee, Wheat } from 'lucide-react'
+import LogoSticker from '../components/logos/LogoSticker'
+import { Confeti, CuentaRegresiva, Inclinar, Marquesina, PapelPicado, Revelar, TituloSeccion } from '../components/ui'
+import { EVENTOS, FECHAS, FERIA, CATEGORIAS, infoDia, hora12 } from '../data/feria'
+import type { ReactNode } from 'react'
+
+export function Herradura({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="-60 -100 120 120" className={className} aria-hidden>
+      <path d="M-40 -80 L-40 -30 A40 40 0 0 0 40 -30 L40 -80" fill="none" stroke="currentColor" strokeWidth="22" strokeLinecap="round" />
+      {[-40, 40].flatMap((x) => [-66, -46].map((y) => <circle key={`${x}${y}`} cx={x} cy={y} r="3.5" fill="#0a1033" />))}
+    </svg>
+  )
+}
+
+function Ecualizador() {
+  return (
+    <div className="flex items-end gap-1.5 h-16" aria-hidden>
+      {Array.from({ length: 14 }, (_, i) => (
+        <span key={i} className="w-2 sm:w-2.5 h-full origin-bottom rounded-full" style={{ background: ['#ff2d87', '#ff7a1a', '#ffc93c', '#00c2b2'][i % 4], animation: `ecualizador ${0.6 + (i % 5) * 0.17}s ease-in-out ${-i * 0.13}s infinite` }} />
+      ))}
+    </div>
+  )
+}
+
+export default function Inicio() {
+
+  return (
+    <>
+      {/* ================= HERO ================= */}
+      <section className="relative min-h-[100svh] overflow-hidden grano">
+        {/* cielo de atardecer → noche */}
+        <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_110%,#ff7a1a_0%,#ff2d87_22%,#7b3ff2_45%,#141b4d_70%,#0a1033_100%)]" />
+        <div className="absolute left-1/2 top-[62%] -translate-x-1/2 w-[70vmax] h-[70vmax] rounded-full bg-sol/30 blur-[120px] anim-brillo" />
+
+        {/* rueda gigante de fondo */}
+        <div className="absolute -right-[22vmax] -bottom-[18vmax] w-[70vmax] opacity-35 pointer-events-none">
+          <LogoRuedaSoloRueda />
+        </div>
+        <div className="absolute -left-[26vmax] top-[10vh] w-[46vmax] opacity-20 pointer-events-none">
+          <LogoRuedaSoloRueda lento />
+        </div>
+
+        <Confeti />
+        <PapelPicado className="absolute inset-x-0 top-16 sm:top-20 z-10" cantidad={14} />
+
+        <div className="relative z-20 mx-auto flex min-h-[100svh] max-w-6xl flex-col items-center justify-center px-4 pt-40 pb-20 text-center">
+          <p className="anim-entrar inline-flex items-center gap-2 rounded-full bg-noche/60 px-4 py-2 text-xs sm:text-sm font-bold uppercase tracking-[0.3em] text-sol ring-1 ring-sol/40 backdrop-blur">
+            <Sparkles size={16} /> Feria Titular de Taxisco
+          </p>
+
+          <Inclinar className="w-full max-w-xl mt-2 anim-pop">
+            <LogoSticker className="w-full h-auto drop-shadow-[0_30px_40px_rgba(0,0,0,0.45)]" />
+          </Inclinar>
+
+          <p className="anim-entrar mt-2 font-serif italic text-xl sm:text-3xl text-white/90" style={{ animationDelay: '300ms' }}>
+            {FERIA.lema}
+          </p>
+
+          <div className="anim-entrar mt-6 flex flex-wrap justify-center gap-3 text-sm sm:text-base font-bold" style={{ animationDelay: '450ms' }}>
+            <span className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-noche shadow-[0_4px_0_#ff2d87]">
+              <CalendarDays size={18} className="text-fucsia" /> {FERIA.fechasTexto}
+            </span>
+            <span className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-noche shadow-[0_4px_0_#00c2b2]">
+              <MapPin size={18} className="text-turquesa" /> Taxisco, Santa Rosa
+            </span>
+          </div>
+          {!FERIA.fechasConfirmadas && (
+            <p className="mt-3 text-xs text-white/60">Fechas tentativas · pendientes de confirmación oficial</p>
+          )}
+
+          <div className="anim-entrar mt-10" style={{ animationDelay: '600ms' }}>
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.35em] text-white/80">Faltan para la gran inauguración</p>
+            <CuentaRegresiva />
+          </div>
+
+          <div className="anim-entrar mt-10 flex flex-col sm:flex-row gap-4" style={{ animationDelay: '750ms' }}>
+            <Link to="/programa" className="group inline-flex items-center justify-center gap-2 rounded-full bg-sol px-8 py-4 font-display font-black text-noche shadow-[0_6px_0_#c98a00] transition-transform hover:-translate-y-1 active:translate-y-1 active:shadow-none">
+              Ver programa <ArrowRight className="transition-transform group-hover:translate-x-1" />
+            </Link>
+            <Link to="/revista" className="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 px-8 py-4 font-display font-black ring-2 ring-white/30 backdrop-blur transition-colors hover:bg-white/20">
+              <BookOpen /> Revista digital
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= MARQUESINA ================= */}
+      <div className="relative z-10 -mt-8 -rotate-2 bg-fucsia py-4 text-2xl sm:text-4xl shadow-2xl">
+        <Marquesina items={['Desfile hípico', 'Jaripeo', 'Coronación', 'Los Hermanos Rosario', 'Deportes', 'Alborada', 'Fe y tradición', 'Juegos mecánicos']} />
+      </div>
+      <div className="relative -mt-2 rotate-1 bg-sol py-3 text-xl sm:text-2xl text-noche">
+        <Marquesina items={['Taxifer 2027', '9 — 16 de enero', 'Taxisco, Santa Rosa', '¡Te esperamos!']} />
+      </div>
+
+      {/* ================= 15 DE ENERO · CONCIERTO ================= */}
+      <section className="relative py-24 sm:py-32 overflow-hidden">
+        <div className="absolute inset-0 bg-[conic-gradient(from_200deg_at_50%_0%,#0a1033,#7b3ff2_20%,#0a1033_35%,#ff2d87_55%,#0a1033_70%)] opacity-40" />
+        <div className="relative mx-auto max-w-6xl px-4">
+          <Revelar>
+            <div className="relative overflow-hidden rounded-[2.5rem] bg-noche ring-1 ring-white/10 shadow-[0_40px_80px_rgba(0,0,0,0.5)]">
+              {/* reflectores */}
+              <div className="absolute -top-20 left-[15%] h-[140%] w-40 rotate-[18deg] bg-gradient-to-b from-sol/40 to-transparent blur-2xl anim-brillo" />
+              <div className="absolute -top-20 right-[15%] h-[140%] w-40 -rotate-[18deg] bg-gradient-to-b from-fucsia/50 to-transparent blur-2xl anim-brillo" style={{ animationDelay: '-2s' }} />
+              <div className="relative grid md:grid-cols-[1.2fr_1fr] gap-10 p-8 sm:p-14">
+                <div>
+                  <span className="inline-flex items-center gap-2 rounded-full bg-turquesa px-4 py-1.5 text-xs font-black uppercase tracking-[0.2em] text-noche">
+                    <span className="h-2 w-2 rounded-full bg-noche animate-pulse" /> Confirmado
+                  </span>
+                  <p className="mt-6 font-script text-4xl sm:text-5xl text-sol -rotate-2">El mero día · 15 de enero</p>
+                  <h2 className="mt-3 font-display font-black uppercase leading-[0.88] text-5xl sm:text-7xl lg:text-8xl tracking-tight">
+                    Los<br />
+                    <span className="texto-atardecer">Hermanos</span><br />
+                    Rosario
+                  </h2>
+                  <p className="mt-6 max-w-md text-lg text-white/80">
+                    La leyenda del merengue llega a Taxisco para la noche más grande de la feria. ¡Prepara los pasos!
+                  </p>
+                  <div className="mt-8 flex flex-wrap items-center gap-6">
+                    <Ecualizador />
+                    <div className="text-sm">
+                      <div className="font-bold text-white">Viernes 15 de enero · 8:00 p. m.</div>
+                      <div className="text-white/60">Estadio Municipal (sujeto a confirmación)</div>
+                    </div>
+                  </div>
+                </div>
+                <div className="relative flex items-center justify-center">
+                  <div className="relative aspect-square w-full max-w-sm">
+                    <div className="absolute inset-0 rounded-full bg-[repeating-radial-gradient(circle,#1a1230_0_6px,#0a1033_6px_8px)] ring-8 ring-fucsia/60 anim-girar" style={{ animationDuration: '8s' }} />
+                    <div className="absolute inset-[34%] rounded-full bg-gradient-to-br from-sol to-fucsia flex items-center justify-center shadow-inner">
+                      <Music className="h-1/2 w-1/2 text-noche" />
+                    </div>
+                    <span className="absolute -right-2 top-6 rotate-12 rounded-2xl bg-sol px-4 py-2 font-display font-black text-noche shadow-[0_5px_0_#0a1033]">¡MERENGUE!</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Revelar>
+        </div>
+      </section>
+
+      {/* ================= DESFILE HÍPICO ================= */}
+      <section className="relative bg-crema text-noche py-24 sm:py-32 overflow-hidden">
+        <div className="absolute inset-x-0 top-0 h-3 franja" />
+        <div className="absolute -left-24 top-1/2 -translate-y-1/2 text-naranja/15 w-[40rem]">
+          <Herradura className="w-full" />
+        </div>
+        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 md:grid-cols-2">
+          <Revelar>
+            <span className="inline-block rounded-full bg-noche px-4 py-1.5 text-xs font-bold uppercase tracking-[0.25em] text-sol">El orgullo de Taxisco</span>
+            <h2 className="mt-5 font-display font-black text-5xl sm:text-7xl leading-[0.9] tracking-tight">
+              Desfile<br /><span className="font-script font-normal text-naranja text-6xl sm:text-8xl">Hípico</span>
+            </h2>
+            <p className="mt-6 text-lg text-noche/75 max-w-md leading-relaxed">
+              Caballos de paso, sombreros, monturas finas y el sonido de los cascos en las calles. El desfile más vistoso de la feria reúne a caballistas de todo Santa Rosa y la región.
+            </p>
+            <div className="mt-8 grid grid-cols-3 gap-3 max-w-md">
+              {[
+                ['10', 'de enero'],
+                ['10:00', 'a. m.'],
+                ['Centro', 'de Taxisco'],
+              ].map(([a, b]) => (
+                <div key={a} className="rounded-2xl bg-white p-4 shadow-[0_5px_0_#ff7a1a] ring-1 ring-noche/10">
+                  <div className="font-display font-black text-2xl">{a}</div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-noche/60">{b}</div>
+                </div>
+              ))}
+            </div>
+          </Revelar>
+          <Revelar delay={150}>
+            <div className="relative aspect-square">
+              <div className="absolute inset-0 rounded-[3rem] bg-gradient-to-br from-naranja via-fucsia to-morado rotate-3" />
+              <div className="absolute inset-0 rounded-[3rem] bg-noche -rotate-2 flex flex-col items-center justify-center p-10 text-center">
+                <Herradura className="w-1/2 text-sol anim-flotar" />
+                <p className="mt-4 font-display font-black text-3xl sm:text-4xl text-white">Jaripeo &amp; Rodeo</p>
+                <p className="mt-2 text-white/70">10 y 14 de enero · Plaza de Toros</p>
+              </div>
+            </div>
+          </Revelar>
+        </div>
+      </section>
+
+      {/* ================= PROGRAMA EN BREVE ================= */}
+      <section className="relative py-24 sm:py-32">
+        <div className="mx-auto max-w-6xl px-4">
+          <TituloSeccion etiqueta="8 días de fiesta" titulo="Así se vive" script="la feria" />
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            {FECHAS.map((f, i) => {
+              const d = infoDia(f)
+              const evs = EVENTOS.filter((e) => e.fecha === f)
+              const principal = evs.find((e) => e.destacado) ?? evs[0]
+              const cat = CATEGORIAS[principal.categoria]
+              const es15 = d.num === 15
+              return (
+                <Revelar key={f} delay={i * 70}>
+                  <Link to={`/programa?dia=${f}`} className={`group block h-full rounded-3xl p-5 transition-all hover:-translate-y-2 ${es15 ? 'bg-gradient-to-br from-fucsia to-morado ring-4 ring-sol' : 'bg-white/5 ring-1 ring-white/10 hover:bg-white/10'}`}>
+                    <div className="flex items-baseline justify-between">
+                      <span className="font-display font-black text-5xl">{d.num}</span>
+                      <span className="text-xs font-bold uppercase tracking-widest text-white/70">{d.corto}</span>
+                    </div>
+                    <span className="mt-3 inline-block rounded-full px-2.5 py-1 text-[0.65rem] font-black uppercase tracking-wider" style={{ background: cat.color, color: cat.texto }}>
+                      {cat.nombre}
+                    </span>
+                    <p className="mt-2 font-bold leading-snug">{principal.titulo}</p>
+                    <p className="mt-1 text-sm text-white/60">{hora12(principal.hora)} {evs.length > 1 && `· +${evs.length - 1} más`}</p>
+                  </Link>
+                </Revelar>
+              )
+            })}
+          </div>
+          <div className="mt-10 text-center">
+            <Link to="/programa" className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 font-display font-black text-noche shadow-[0_6px_0_#ff2d87] hover:-translate-y-1 transition-transform">
+              Programa completo <ArrowRight />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= ACTIVIDADES ================= */}
+      <section className="relative pb-24 sm:pb-32">
+        <div className="mx-auto max-w-6xl px-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {([
+            [<Crown key="c" />, 'Coronación', 'Elección de la Reina Taxifer 2027', 'from-sol to-naranja', 'text-noche'],
+            [<Church key="ch" />, 'Fe y tradición', 'Alborada, misa solemne y devoción', 'from-morado to-cielo', 'text-white'],
+            [<Trophy key="t" />, 'Deportes', 'Fútbol, Copa 12 de Enero y baloncesto', 'from-turquesa to-cielo', 'text-noche'],
+            [<Bike key="b" />, 'Caravana', 'Motoristas y actividades sociales', 'from-fucsia to-naranja', 'text-white'],
+          ] as [ReactNode, string, string, string, string][]).map(([icono, t, d, grad, txt], i) => (
+            <Revelar key={t} delay={i * 90}>
+              <div className={`h-full rounded-3xl bg-gradient-to-br ${grad} ${txt} p-6 transition-transform hover:-rotate-1 hover:scale-[1.02]`}>
+                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white/25">{icono}</div>
+                <h3 className="mt-6 font-display font-black text-2xl">{t}</h3>
+                <p className="mt-1 opacity-85">{d}</p>
+              </div>
+            </Revelar>
+          ))}
+        </div>
+      </section>
+
+      {/* ================= TAXISCO ================= */}
+      <section className="relative bg-noche-2 py-24 sm:py-32 overflow-hidden">
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-turquesa/20 to-transparent" />
+        <div className="relative mx-auto max-w-6xl px-4">
+          <TituloSeccion etiqueta="Nuestra tierra" titulo="Orgullo" script="taxisteco" />
+          <div className="grid gap-4 md:grid-cols-4">
+            {[
+              [<Waves key="w" />, 'Playas del Pacífico', 'Monterrico, sus atardeceres, manglares y tortugas marinas.', '#00c2b2'],
+              [<Herradura key="h" className="h-6 w-6" />, 'Tradición ganadera', 'Jinetes, ganado y la herencia del campo santarroseño.', '#ff7a1a'],
+              [<Coffee key="c" />, 'Café y cosecha', 'La riqueza de nuestra tierra, presente en el escudo municipal.', '#ff2d87'],
+              [<Wheat key="m" />, 'Maíz y lácteos', 'Quesos, crema y la cocina de siempre en cada comedor de feria.', '#ffc93c'],
+            ].map(([ic, t, d, c], i) => (
+              <Revelar key={String(t)} delay={i * 80}>
+                <div className="group h-full rounded-3xl bg-noche p-6 ring-1 ring-white/10 transition-all hover:ring-2" style={{ ['--tw-ring-color' as string]: c as string }}>
+                  <div className="grid h-14 w-14 place-items-center rounded-2xl text-noche transition-transform group-hover:rotate-6" style={{ background: c as string }}>{ic}</div>
+                  <h3 className="mt-5 font-display font-black text-xl">{t}</h3>
+                  <p className="mt-2 text-white/70">{d}</p>
+                </div>
+              </Revelar>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================= REVISTA CTA ================= */}
+      <section className="relative py-24 sm:py-32 overflow-hidden">
+        <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 md:grid-cols-2">
+          <Revelar>
+            <div className="relative mx-auto w-64 sm:w-80 [perspective:1400px]">
+              <div className="relative aspect-[3/4] rounded-r-2xl rounded-l-md bg-gradient-to-br from-noche-3 via-morado to-fucsia shadow-[30px_40px_60px_rgba(0,0,0,0.5)] [transform:rotateY(-22deg)_rotateX(6deg)] transition-transform duration-700 hover:[transform:rotateY(-6deg)_rotateX(2deg)] overflow-hidden">
+                <div className="absolute inset-y-0 left-0 w-3 bg-black/30" />
+                <div className="absolute inset-x-0 top-0 h-2 franja" />
+                <div className="p-5 pt-8 text-center">
+                  <p className="text-[0.6rem] font-bold uppercase tracking-[0.35em] text-sol">Revista oficial</p>
+                  <LogoSticker className="w-full mt-2" capas={10} />
+                  <p className="mt-4 font-serif italic text-white/90">Edición de feria {FERIA.anio}</p>
+                </div>
+                <div className="absolute bottom-0 inset-x-0 h-1/3 bg-[radial-gradient(80%_100%_at_50%_100%,#ffc93c88,transparent)]" />
+              </div>
+            </div>
+          </Revelar>
+          <Revelar delay={150}>
+            <TituloSeccionIzq />
+            <p className="mt-6 text-lg text-white/75 max-w-md">
+              Historia, fe, el desfile hípico, la reina, el programa completo y el gran concierto. Hojéala como una revista de verdad, desde tu teléfono.
+            </p>
+            <Link to="/revista" className="mt-8 inline-flex items-center gap-2 rounded-full bg-fucsia px-8 py-4 font-display font-black shadow-[0_6px_0_#9b1452] hover:-translate-y-1 transition-transform">
+              <BookOpen /> Abrir revista
+            </Link>
+          </Revelar>
+        </div>
+      </section>
+    </>
+  )
+}
+
+function TituloSeccionIzq() {
+  return (
+    <h2 className="font-display font-black text-5xl sm:text-6xl leading-[0.95] tracking-tight">
+      La revista<br />
+      <span className="font-script font-normal text-sol text-6xl sm:text-7xl -rotate-2 inline-block">digital</span>
+    </h2>
+  )
+}
+
+/** Solo la rueda (sin texto) para fondos animados */
+function LogoRuedaSoloRueda({ lento = false }: { lento?: boolean }) {
+  const cx = 300, cy = 300, R = 280
+  const colores = ['#ff2d87', '#ff7a1a', '#ffc93c', '#00c2b2', '#2e7bff', '#7b3ff2']
+  return (
+    <svg viewBox="0 0 600 600" className="w-full h-auto">
+      <g className="anim-girar" style={{ transformOrigin: '300px 300px', transformBox: 'view-box', animationDuration: lento ? '120s' : '70s' }}>
+        <circle cx={cx} cy={cy} r={R} fill="none" stroke="#fff" strokeWidth="5" />
+        <circle cx={cx} cy={cy} r={R - 30} fill="none" stroke="#fff" strokeWidth="2" strokeDasharray="3 12" />
+        {Array.from({ length: 16 }, (_, i) => {
+          const a = (i / 16) * Math.PI * 2
+          const x = cx + Math.cos(a) * R
+          const y = cy + Math.sin(a) * R
+          return (
+            <g key={i}>
+              <line x1={cx} y1={cy} x2={x} y2={y} stroke="#fff" strokeWidth="2" />
+              <circle cx={x} cy={y} r="18" fill={colores[i % 6]} />
+            </g>
+          )
+        })}
+        <circle cx={cx} cy={cy} r="22" fill="#ffc93c" />
+      </g>
+    </svg>
+  )
+}
+

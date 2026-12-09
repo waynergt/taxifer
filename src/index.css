@@ -1,0 +1,132 @@
+@import 'tailwindcss';
+
+/* ============ TAXIFER 2027 · SISTEMA DE MARCA ============ */
+@theme {
+  --color-noche: #0a1033;
+  --color-noche-2: #141b4d;
+  --color-noche-3: #1f2870;
+  --color-fucsia: #ff2d87;
+  --color-naranja: #ff7a1a;
+  --color-sol: #ffc93c;
+  --color-turquesa: #00c2b2;
+  --color-cielo: #2e7bff;
+  --color-morado: #7b3ff2;
+  --color-crema: #fff6ea;
+  --color-tinta: #1a1230;
+
+  --font-script: 'Kaushan Script', cursive;
+  --font-display: 'Unbounded', system-ui, sans-serif;
+  --font-sans: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-serif: 'Fraunces Variable', Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--color-noche);
+  color: #fff;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection {
+  background: var(--color-fucsia);
+  color: #fff;
+}
+
+/* Arcoíris de marca: franja típica */
+.franja {
+  background: linear-gradient(
+    90deg,
+    var(--color-fucsia) 0 16.6%,
+    var(--color-naranja) 16.6% 33.3%,
+    var(--color-sol) 33.3% 50%,
+    var(--color-turquesa) 50% 66.6%,
+    var(--color-cielo) 66.6% 83.3%,
+    var(--color-morado) 83.3% 100%
+  );
+}
+.texto-atardecer {
+  background: linear-gradient(100deg, var(--color-sol), var(--color-naranja) 45%, var(--color-fucsia));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* Texto con extrusión 3D */
+.texto-3d {
+  text-shadow:
+    1px 1px 0 var(--color-fucsia),
+    2px 2px 0 var(--color-fucsia),
+    3px 3px 0 var(--color-fucsia),
+    4px 4px 0 #c41f6b,
+    5px 5px 0 #c41f6b,
+    6px 6px 0 var(--color-morado),
+    7px 7px 0 var(--color-morado),
+    8px 8px 14px rgb(0 0 0 / 0.45);
+}
+.grano {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");
+}
+
+/* ============ ANIMACIONES ============ */
+@keyframes girar { to { rotate: 360deg; } }
+@keyframes girar-inv { to { rotate: -360deg; } }
+@keyframes flotar {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -14px; }
+}
+@keyframes mecer {
+  0%, 100% { rotate: -4deg; }
+  50% { rotate: 4deg; }
+}
+@keyframes caer {
+  from { translate: 0 -10vh; rotate: 0deg; }
+  to { translate: var(--dx, 0) 110vh; rotate: 720deg; }
+}
+@keyframes marquesina { to { translate: -50% 0; } }
+@keyframes ecualizador {
+  0%, 100% { scale: 1 0.25; }
+  50% { scale: 1 1; }
+}
+@keyframes brillo {
+  0%, 100% { opacity: 0.55; scale: 1; }
+  50% { opacity: 0.9; scale: 1.08; }
+}
+@keyframes entrar {
+  from { opacity: 0; translate: 0 28px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes pop {
+  0% { opacity: 0; scale: 0.6; rotate: -8deg; }
+  70% { scale: 1.06; rotate: 2deg; }
+  100% { opacity: 1; scale: 1; rotate: 0deg; }
+}
+
+.anim-girar { animation: girar 60s linear infinite; transform-origin: center; transform-box: fill-box; }
+.anim-flotar { animation: flotar 6s ease-in-out infinite; }
+.anim-mecer { animation: mecer 3.6s ease-in-out infinite; transform-origin: top center; }
+.anim-brillo { animation: brillo 5s ease-in-out infinite; }
+.anim-pop { animation: pop 0.9s cubic-bezier(0.2, 0.9, 0.2, 1.2) both; }
+.anim-entrar { animation: entrar 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+/* Revelado al hacer scroll */
+.revelar {
+  opacity: 0;
+  translate: 0 40px;
+  transition: opacity 0.8s ease, translate 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: var(--delay, 0ms);
+}
+.revelar.visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .revelar { opacity: 1; translate: 0 0; }
+}
