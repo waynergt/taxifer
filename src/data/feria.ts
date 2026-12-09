@@ -12,6 +12,11 @@ export const FERIA = {
   lugar: 'Taxisco, Santa Rosa, Guatemala',
   organiza: 'Municipalidad de Taxisco',
   fechasConfirmadas: false, // cambiar a true cuando la municipalidad confirme fechas
+  desarrollador: {
+    nombre: 'Wayner López',
+    telefono: '4494-9966', // Guatemala (+502)
+    whatsapp: 'https://wa.me/50244949966?text=' + encodeURIComponent('Hola Wayner, vi la página de Taxifer 2027 y quisiera más información.'),
+  },
   redes: {
     facebook: 'https://www.facebook.com/tumunitaxisco',
     tiktok: 'https://www.tiktok.com/@munitaxisco.2024',

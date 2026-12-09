@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { Menu, X, MapPin, Mail } from 'lucide-react'
+import { Menu, X, MapPin, Mail, MessageCircle } from 'lucide-react'
 import LogoSticker from './logos/LogoSticker'
 import { FERIA } from '../data/feria'
 
@@ -97,7 +97,7 @@ export function Footer() {
           <h3 className="font-display font-black text-sol tracking-wide">Contacto</h3>
           <ul className="mt-4 space-y-3 text-white/80">
             <li className="flex gap-3"><MapPin className="shrink-0 text-fucsia" size={20} /> Palacio Municipal, Taxisco, Santa Rosa</li>
-            <li className="flex gap-3"><Mail className="shrink-0 text-fucsia" size={20} /> recepcionmunicipal2024@munitaxisco.gob.gt</li>
+            <li className="flex gap-3"><Mail className="shrink-0 text-fucsia" size={20} /> <span className="min-w-0 break-all">recepcionmunicipal2024@munitaxisco.gob.gt</span></li>
           </ul>
         </div>
         <div>
@@ -112,7 +112,23 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <p className="mt-12 text-center text-sm text-white/40">© {FERIA.anio} {FERIA.organiza} · Taxifer {FERIA.anio}</p>
+      <div className="mx-auto mt-12 flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-white/10 px-4 pt-6 text-sm sm:flex-row sm:px-6">
+        <p className="text-white/40">© {FERIA.anio} {FERIA.organiza} · Taxifer {FERIA.anio}</p>
+        <a
+          href={FERIA.desarrollador.whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group inline-flex items-center gap-3 rounded-full bg-white/5 py-2 pl-2 pr-4 ring-1 ring-white/10 transition-colors hover:bg-[#25D366]/15 hover:ring-[#25D366]/50"
+          aria-label={`Desarrollado por ${FERIA.desarrollador.nombre}. Escribir por WhatsApp`}
+        >
+          <span className="grid size-8 place-items-center rounded-full bg-[#25D366] text-white">
+            <MessageCircle size={17} />
+          </span>
+          <span className="text-white/60">
+            Desarrollado por <b className="text-white">{FERIA.desarrollador.nombre}</b>
+          </span>
+        </a>
+      </div>
     </footer>
   )
 }
