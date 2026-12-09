@@ -22,5 +22,12 @@ npm run dev
 ## Páginas
 - `/` Inicio · `/programa` Programa interactivo (filtros + “Agendar” .ics) · `/revista` Revista flipbook · `/publicidad` Kit de posts por actividad (PNG / .zip, 4:5 · 1:1 · 9:16) · `/marca` Manual de marca con descarga de logos (PNG/SVG)
 
+## Imagen al compartir el link
+Al pegar el link en WhatsApp/Facebook/X aparece `public/og-taxifer2027.png` (1200×630).
+- Diseño: `src/og/TarjetaCompartir.tsx` (usa el lema de `feria.ts`).
+- Para regenerarla: `npm run dev` y luego
+  `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=4000 --screenshot=public/og-taxifer2027.png http://localhost:5173/og.html`
+- En Vercel la dirección completa de la imagen se toma sola del dominio; si usas dominio propio, agrega la variable `SITE_URL` (ej. `https://taxifer2027.com`).
+
 ## Publicar
 Sube la carpeta `web` a GitHub e impórtala en Vercel (Framework: Vite). `vercel.json` ya maneja las rutas.
