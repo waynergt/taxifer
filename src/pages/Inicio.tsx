@@ -228,7 +228,7 @@ export default function Inicio() {
             <p className="mt-8 -rotate-2 font-script text-4xl text-sol">Sábado 16 de enero</p>
             <h2 className="mt-2 font-display text-4xl font-black leading-[0.95] tracking-tight sm:text-5xl">Primer Desfile de las Tradiciones Taxistecas</h2>
             <p className="mt-6 max-w-md text-lg text-white/85">
-              Un día para los que están lejos y para los que vuelven a casa, organizado con cariño por los Taxistecos Ausentes. Con David Humberto Ordóñez, “El Beto, el Mariachi”, y Marcela Lemos.
+              Un día para los que están lejos y para los que vuelven a casa, organizado con cariño por los Taxistecos Ausentes. Con David Humberto Ordóñez, “El Beto, el Mariachi”, y Marcela Lemus.
             </p>
           </Revelar>
           <Revelar delay={150}>

@@ -395,7 +395,7 @@ export const PAGINAS: { titulo: string; nodo: ReactNode }[] = [
           <p className="mt-[3cqw] -rotate-2 font-script text-[6.4cqw] leading-none text-sol">Sábado 16 de enero</p>
           <h2 className="mt-[1.5cqw] font-display text-[6cqw] font-black leading-[0.95]">Primer Desfile de las Tradiciones Taxistecas</h2>
           <p className="mt-[3cqw] text-[3cqw] leading-relaxed text-white/85">
-            Un día para los que están lejos y para los que vuelven a casa. Con David Humberto Ordóñez, “El Beto, el Mariachi”, y Marcela Lemos; Baile del Chocolate, Baile del Torito, marimba y mucho más.
+            Un día para los que están lejos y para los que vuelven a casa. Con David Humberto Ordóñez, “El Beto, el Mariachi”, y Marcela Lemus; cuadra de floreadores de Ingliberto Villegas, bailes, marimba y más.
           </p>
           <ol className="mt-[3cqw] divide-y divide-white/20">
             {EVENTOS.filter((e) => e.fecha === '2027-01-16').map((e) => (
