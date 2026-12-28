@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { CalendarPlus, Clock, MapPin, Star } from 'lucide-react'
-import { CATEGORIAS, EVENTOS, FECHAS, FERIA, descargarICS, hora12, infoDia, type Categoria } from '../data/feria'
+import { CalendarPlus, Clock, MapPin, Star, Ticket } from 'lucide-react'
+import { CATEGORIAS, EVENTOS, FECHAS, FERIA, HAY_PENDIENTES, descargarICS, hora12, infoDia, type Categoria } from '../data/feria'
 import { PapelPicado } from '../components/ui'
+import { VisorInvitacion } from '../components/Invitaciones'
 
 export default function Programa() {
   const [params, setParams] = useSearchParams()
@@ -16,6 +17,7 @@ export default function Programa() {
     setParams(p, { replace: true })
   }
 
+  const [invitacion, setInvitacion] = useState<string | null>(null)
   const tira = useRef<HTMLDivElement>(null)
   useEffect(() => {
     tira.current?.querySelector('[data-activo="1"]')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' })
@@ -30,16 +32,16 @@ export default function Programa() {
   return (
     <div className="bg-crema text-noche min-h-screen">
       {/* Encabezado */}
-      <header className="relative overflow-hidden bg-noche text-white pt-36 pb-24 grano">
+      <header className="relative overflow-hidden bg-noche text-white pt-36 sm:pt-48 pb-24 grano">
         <div className="absolute inset-0 bg-[radial-gradient(90%_70%_at_80%_120%,#ff2d87,transparent_60%),radial-gradient(70%_60%_at_0%_100%,#00c2b2,transparent_60%)] opacity-70" />
         <PapelPicado className="absolute inset-x-0 top-16 sm:top-20" cantidad={12} />
         <div className="relative mx-auto max-w-5xl px-4 text-center">
           <p className="font-script text-4xl sm:text-5xl text-sol -rotate-3 anim-pop">Programa de</p>
           <h1 className="font-display font-black uppercase text-5xl sm:text-8xl tracking-tight leading-[0.9] anim-entrar">Actividades</h1>
           <p className="mt-5 text-lg text-white/80">{FERIA.fechasTexto} · Taxisco, Santa Rosa</p>
-          {!FERIA.fechasConfirmadas && (
+          {HAY_PENDIENTES && (
             <p className="mt-4 inline-block rounded-full bg-sol/15 px-4 py-2 text-sm text-sol ring-1 ring-sol/40">
-              Programa preliminar · horarios y lugares sujetos a confirmación
+              Las actividades marcadas “Por confirmar” pueden cambiar
             </p>
           )}
         </div>
@@ -115,15 +117,36 @@ export default function Programa() {
                           </span>
                           <span className="rounded-full px-3 py-1 text-xs font-black uppercase tracking-wider" style={{ background: c.color, color: c.texto }}>{c.nombre}</span>
                           {e.destacado && <span className="inline-flex items-center gap-1 rounded-full bg-sol px-3 py-1 text-xs font-black uppercase text-noche"><Star size={12} fill="currentColor" /> Destacado</span>}
-                          <span className={`ml-auto text-xs font-bold ${e.confirmado ? 'text-turquesa' : 'text-noche/40'}`}>{e.confirmado ? '● Confirmado' : '○ Por confirmar'}</span>
+                          <span className={`ml-auto text-xs font-bold ${e.confirmado ? 'text-[#00796f]' : 'text-noche/55'}`}>{e.confirmado ? '● Confirmado' : '○ Por confirmar'}</span>
                         </div>
+                        <div className="flex gap-4 sm:gap-6">
+                        <div className="min-w-0 grow">
                         <h3 className="mt-3 font-display font-black text-xl sm:text-2xl leading-tight">{e.titulo}</h3>
                         {e.detalle && <p className="mt-2 text-noche/70">{e.detalle}</p>}
+                        {e.etiquetas && (
+                          <ul className="mt-3 flex flex-wrap gap-2">
+                            {e.etiquetas.map((t) => <li key={t} className="rounded-lg bg-sol/35 px-2.5 py-1 text-sm font-bold">{t}</li>)}
+                          </ul>
+                        )}
+                        </div>
+                        {e.invitacion && (
+                          <button onClick={() => setInvitacion(e.invitacion!)} aria-label={`Ver invitación: ${e.titulo}`} className="mt-3 w-20 shrink-0 self-start sm:w-28">
+                            <img src={`/invitaciones/${e.invitacion}.webp`} alt="" loading="lazy" width={1080} height={1350} className="h-auto w-full rounded-xl transition-transform hover:scale-105" />
+                          </button>
+                        )}
+                        </div>
                         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                          <p className="flex items-center gap-1.5 text-noche/70"><MapPin size={16} style={{ color: c.color }} /> {e.lugar}</p>
+                          <p className="flex items-center gap-1.5 text-noche/70"><MapPin size={16} className="shrink-0" style={{ color: c.color }} /> {e.lugar}</p>
+                          <div className="flex flex-wrap gap-2">
+                          {e.boletos && (
+                            <a href={e.boletos.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-fucsia px-4 py-2 text-sm font-bold text-white">
+                              <Ticket size={16} /> {e.boletos.texto}
+                            </a>
+                          )}
                           <button onClick={() => descargarICS(e)} className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold ring-1 ring-noche/15 hover:bg-noche hover:text-white transition-colors">
                             <CalendarPlus size={16} /> Agendar
                           </button>
+                          </div>
                         </div>
                       </article>
                     </li>
@@ -134,6 +157,7 @@ export default function Programa() {
           )
         })}
       </section>
+      {invitacion && <VisorInvitacion archivo={invitacion} onCambiar={setInvitacion} onCerrar={() => setInvitacion(null)} />}
     </div>
   )
 }

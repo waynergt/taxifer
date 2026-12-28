@@ -11,7 +11,6 @@ export const FERIA = {
   diaPrincipal: '15 de enero',
   lugar: 'Taxisco, Santa Rosa, Guatemala',
   organiza: 'Municipalidad de Taxisco',
-  fechasConfirmadas: false, // cambiar a true cuando la municipalidad confirme fechas
   desarrollador: {
     nombre: 'Wayner López',
     telefono: '4494-9966', // Guatemala (+502)
@@ -44,31 +43,60 @@ export interface Evento {
   confirmado: boolean
   destacado?: boolean
   detalle?: string
+  etiquetas?: string[] // "Entrada gratis", "Traje formal"…
+  boletos?: { url: string; texto: string }
+  invitacion?: string // nombre en public/invitaciones (.webp para mostrar, .jpg para descargar)
 }
 
+/* confirmado: true  = dato dado por la organización
+   confirmado: false = provisional (viene del programa del año pasado) y sale "Por confirmar" */
 export const EVENTOS: Evento[] = [
   { id: 'coronacion', fecha: '2027-01-09', hora: '19:00', titulo: 'Velada de Elección y Coronación de la Reina Taxifer 2027', lugar: 'Salón Municipal', categoria: 'cultura', confirmado: false, destacado: true, detalle: 'La noche más elegante de la feria: presentación de candidatas, traje típico, traje de gala y coronación.' },
 
   { id: 'inauguracion', fecha: '2027-01-10', hora: '08:00', titulo: 'Misa de Acción de Gracias e Inauguración oficial', lugar: 'Iglesia parroquial y Plaza Municipal', categoria: 'fe', confirmado: false },
-  { id: 'hipico', fecha: '2027-01-10', hora: '10:00', titulo: 'Tradicional Desfile Hípico', lugar: 'Calles principales del municipio', categoria: 'hipico', confirmado: false, destacado: true, detalle: 'Caballistas de toda la región recorren Taxisco con sus mejores ejemplares. ¡El desfile más esperado del año!' },
-  { id: 'rodeo-1', fecha: '2027-01-10', hora: '17:00', titulo: 'Gran Jaripeo y Rodeo', lugar: 'Plaza de Toros', categoria: 'hipico', confirmado: false },
 
   { id: 'futbol-master', fecha: '2027-01-11', hora: '09:00', titulo: 'Cuadrangular de Fútbol Máster', lugar: 'Estadio Municipal', categoria: 'deporte', confirmado: false },
 
   { id: 'copa-12', fecha: '2027-01-12', hora: '09:00', titulo: 'Tradicional Copa 12 de Enero', lugar: 'Estadio Municipal', categoria: 'deporte', confirmado: false },
-  { id: 'baile-social', fecha: '2027-01-12', hora: '19:00', titulo: 'Baile Social de Gala (traje formal)', lugar: 'Salón Municipal', categoria: 'musica', confirmado: false },
+  { id: 'baile-social', fecha: '2027-01-12', hora: '20:00', titulo: 'Baile Social con Ecos Manzaneros', lugar: 'Salón Municipal', categoria: 'musica', confirmado: true, destacado: true, detalle: 'Noche de gala con la Marimba Orquesta Ecos Manzaneros.', etiquetas: ['Entrada gratis', 'Traje formal'], invitacion: '12-baile-social' },
 
+  { id: 'hipico', fecha: '2027-01-13', hora: '10:00', titulo: 'Tradicional Desfile Hípico', lugar: 'Salida: El Trébol (La Crucita)', categoria: 'hipico', confirmado: true, destacado: true, detalle: 'Recorre la calle principal hacia barrio El Calvario y la Colonia Castillo, y termina frente a la escuela federal. Cuadras y caballistas: confirmar participación al 5525 4914. No se permiten armas largas.', invitacion: '13-desfile-hipico' },
   { id: 'baloncesto', fecha: '2027-01-13', hora: '16:00', titulo: 'Cuadrangular de Baloncesto masculino y femenino', lugar: 'Salón Municipal', categoria: 'deporte', confirmado: false },
+  { id: 'rodeo-1', fecha: '2027-01-13', hora: '17:00', titulo: 'Rodeos MTN y Ganadería FJB', lugar: 'Coliseo Municipal', categoria: 'hipico', confirmado: true, detalle: 'Primera de dos tardes de rodeo.', invitacion: '13-rodeo' },
+  { id: 'fm-zacapa', fecha: '2027-01-13', hora: '20:00', titulo: 'Baile con FM de Zacapa', lugar: 'Salón Municipal', categoria: 'musica', confirmado: true, detalle: 'Taxisco, ¡todos a bailar!', etiquetas: ['Entrada gratis'], invitacion: '13-fm-de-zacapa' },
 
-  { id: 'rodeo-2', fecha: '2027-01-14', hora: '17:00', titulo: 'Jaripeo y Rodeo · Segunda noche', lugar: 'Plaza de Toros', categoria: 'hipico', confirmado: false },
+  { id: 'rodeo-2', fecha: '2027-01-14', hora: '17:00', titulo: 'Rodeos MTN y Ganadería FJB · Segunda fecha', lugar: 'Coliseo Municipal', categoria: 'hipico', confirmado: true, detalle: 'Vuelve el rodeo al Coliseo Municipal.', invitacion: '14-rodeo' },
 
   { id: 'alborada', fecha: '2027-01-15', hora: '04:00', titulo: 'Alborada con marimba y juegos pirotécnicos', lugar: 'Atrio de la iglesia', categoria: 'fe', confirmado: false },
-  { id: 'misa-solemne', fecha: '2027-01-15', hora: '10:00', titulo: 'Misa solemne en honor al Santo Patrono', lugar: 'Iglesia parroquial', categoria: 'fe', confirmado: false, destacado: true, detalle: 'El mero día de la feria titular: Taxisco se reúne en fe y gratitud.' },
-  { id: 'hermanos-rosario', fecha: '2027-01-15', hora: '20:00', titulo: 'Gran Concierto · Los Hermanos Rosario', lugar: 'Estadio Municipal', categoria: 'musica', confirmado: true, destacado: true, detalle: '¡Confirmados! La leyenda del merengue llega a Taxisco para la noche más grande de la feria.' },
+  { id: 'misa-solemne', fecha: '2027-01-15', hora: '10:00', titulo: 'Misa solemne en honor al Santo Patrono', lugar: 'Iglesia parroquial', categoria: 'fe', confirmado: false, detalle: 'El mero día de la feria titular: Taxisco se reúne en fe y gratitud.' },
+  { id: 'hermanos-rosario', fecha: '2027-01-15', hora: '20:00', titulo: 'Concierto internacional · Los Hermanos Rosario', lugar: 'Estadio Municipal', categoria: 'musica', confirmado: true, destacado: true, detalle: 'Alternando con Banda Vega y Luz Alvarado. Boletos en tuboleto.com y en la Municipalidad de Taxisco.', etiquetas: ['Mesa VIP Q500', 'General gradas Q250'], boletos: { url: 'https://tuboleto.com', texto: 'Comprar boletos' }, invitacion: '15-hermanos-rosario' },
 
-  { id: 'caravana', fecha: '2027-01-16', hora: '09:00', titulo: 'Caravana de motoristas', lugar: 'Calles principales del municipio', categoria: 'social', confirmado: false },
-  { id: 'adultos-mayores', fecha: '2027-01-16', hora: '12:00', titulo: 'Almuerzo para nuestros adultos mayores', lugar: 'Estadio Municipal', categoria: 'social', confirmado: false },
-  { id: 'clausura', fecha: '2027-01-16', hora: '19:00', titulo: 'Concierto de clausura', lugar: 'Estadio Municipal', categoria: 'musica', confirmado: false },
+  { id: 'desfile-tradiciones', fecha: '2027-01-16', hora: '09:00', titulo: 'Primer Desfile de las Tradiciones Taxistecas', lugar: 'Salida: Cementerio Municipal · Llegada: Estadio Municipal', categoria: 'cultura', confirmado: true, destacado: true, detalle: 'Presentado por los Taxistecos Ausentes. Con David Humberto Ordóñez, “El Beto, el Mariachi”, y Marcela Lemos; Baile del Chocolate, Baile del Torito, marimba, Batucada Gallo, carros modernizados y motos bikers.', invitacion: '16-desfile-tradiciones' },
+  { id: 'aparatos-apoyo', fecha: '2027-01-16', hora: '11:00', titulo: 'Entrega de aparatos de apoyo', lugar: 'Estadio Municipal', categoria: 'social', confirmado: true, detalle: 'Sillas de ruedas, andadores y bastones para las personas de la tercera edad.', invitacion: '16-actividades-estadio' },
+  { id: 'adultos-mayores', fecha: '2027-01-16', hora: '12:00', titulo: 'Almuerzo, juegos y piñatas', lugar: 'Estadio Municipal', categoria: 'social', confirmado: true, detalle: 'Almuerzo para los participantes y las personas de la tercera edad, con juegos recreativos y piñatas para los niños.', invitacion: '16-actividades-estadio' },
+  { id: 'jhosse-lora', fecha: '2027-01-16', hora: '19:00', titulo: 'Gran concierto · Los Jhosse Lora', lugar: 'Estadio Municipal', categoria: 'musica', confirmado: true, destacado: true, detalle: 'Con nuestros Taxistecos Ausentes: para los que están lejos y para los que vuelven a casa.', etiquetas: ['Entrada gratis'], invitacion: '16-los-jhosse-lora' },
+]
+
+/** Quedan actividades sin confirmar (muestra el aviso en la web y la revista) */
+export const HAY_PENDIENTES = EVENTOS.some((e) => !e.confirmado)
+
+/** Invitaciones oficiales listas para compartir (public/invitaciones) */
+export const INVITACIONES: { archivo: string; titulo: string; fecha: string }[] = [
+  { archivo: '12-baile-social', titulo: 'Baile Social', fecha: '12 de enero' },
+  { archivo: '13-desfile-hipico', titulo: 'Desfile Hípico', fecha: '13 de enero' },
+  { archivo: '13-desfile-hipico-taxisco-te-recibe', titulo: 'Desfile Hípico · Taxisco te recibe', fecha: '13 de enero' },
+  { archivo: '13-desfile-hipico-cuadras', titulo: 'Desfile Hípico · Cuadras y caballistas', fecha: '13 de enero' },
+  { archivo: '13-desfile-hipico-alegria', titulo: 'Desfile Hípico · Rienda suelta', fecha: '13 de enero' },
+  { archivo: '13-rodeo', titulo: 'Rodeo', fecha: '13 de enero' },
+  { archivo: '13-fm-de-zacapa', titulo: 'FM de Zacapa', fecha: '13 de enero' },
+  { archivo: '13-y-14-rodeo', titulo: 'Rodeo · Alístate', fecha: '13 y 14 de enero' },
+  { archivo: '13-y-14-rodeo-payasito', titulo: 'Rodeo · Risas y emoción', fecha: '13 y 14 de enero' },
+  { archivo: '14-rodeo', titulo: 'Rodeo · Segunda fecha', fecha: '14 de enero' },
+  { archivo: '15-hermanos-rosario', titulo: 'Los Hermanos Rosario', fecha: '15 de enero' },
+  { archivo: '16-desfile-tradiciones', titulo: 'Desfile de las Tradiciones', fecha: '16 de enero' },
+  { archivo: '16-artistas-invitados', titulo: 'Desfile · Artistas e invitados', fecha: '16 de enero' },
+  { archivo: '16-actividades-estadio', titulo: 'Actividades en el estadio', fecha: '16 de enero' },
+  { archivo: '16-los-jhosse-lora', titulo: 'Los Jhosse Lora', fecha: '16 de enero' },
 ]
 
 const DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado']

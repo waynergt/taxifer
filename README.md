@@ -11,8 +11,9 @@ npm run dev
 ## Qué editar
 | Quiero cambiar…                         | Archivo |
 |-----------------------------------------|---------|
-| Fechas, lema, redes, confirmar fechas   | `src/data/feria.ts` → `FERIA` (poner `fechasConfirmadas: true`) |
-| Actividades del programa                | `src/data/feria.ts` → `EVENTOS` (web y revista se actualizan solas) |
+| Fechas, lema, redes                     | `src/data/feria.ts` → `FERIA` |
+| Actividades del programa                | `src/data/feria.ts` → `EVENTOS` (`confirmado: true` al confirmarse; web y revista se actualizan solas) |
+| Invitaciones oficiales (galería)        | `public/invitaciones/` + `INVITACIONES` en `src/data/feria.ts` |
 | Páginas de la revista                   | `src/magazine/Paginas.tsx` (los textos `[entre corchetes]` son pendientes) |
 | Logos                                   | `src/components/logos/` (Sticker 3D con iglesia = principal; `Iglesia.tsx`; `EscudoTrazo.tsx` = escudo municipal en línea) |
 | Textos de las publicaciones             | `src/data/publicidad.ts` (títulos de cada post, pie “Administración 2024 — 2028”) |

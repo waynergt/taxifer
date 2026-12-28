@@ -124,7 +124,7 @@ function Banderita({ color, variante }: { color: string; variante: number }) {
 
 export function PapelPicado({ cantidad = 14, className = '' }: { cantidad?: number; className?: string }) {
   return (
-    <div className={`pointer-events-none relative ${className}`} aria-hidden>
+    <div className={`pointer-events-none ${className}`} aria-hidden>
       <svg className="absolute inset-x-0 top-0 w-full h-6" preserveAspectRatio="none" viewBox="0 0 100 10">
         <path d="M0 2 Q50 9 100 2" stroke="#ffffff55" strokeWidth="0.4" fill="none" />
       </svg>

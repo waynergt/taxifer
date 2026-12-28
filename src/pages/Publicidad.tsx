@@ -6,6 +6,7 @@ import Poster from '../components/Poster'
 import PosterFiesta from '../components/PosterFiesta'
 import { FORMATOS, POSTS_BASE, type DatosPost, type Formato } from '../data/publicidad'
 import { TituloSeccion } from '../components/ui'
+import GaleriaInvitaciones from '../components/Invitaciones'
 
 /** Muestra un nodo de tamaño real (1080 px) reducido al ancho disponible */
 function Escala({ ancho, w, h, children }: { ancho: number; w: number; h: number; children: ReactNode }) {
@@ -307,6 +308,11 @@ export default function Publicidad() {
             </button>
           ))}
         </div>
+      </section>
+
+      <section className="mt-24">
+        <h3 className="mx-auto mb-6 max-w-7xl px-4 font-display text-3xl font-black">Invitaciones oficiales</h3>
+        <GaleriaInvitaciones />
       </section>
     </div>
   )

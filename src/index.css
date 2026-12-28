@@ -85,10 +85,6 @@ body {
   to { translate: var(--dx, 0) 110vh; rotate: 720deg; }
 }
 @keyframes marquesina { to { translate: -50% 0; } }
-@keyframes ecualizador {
-  0%, 100% { scale: 1 0.25; }
-  50% { scale: 1 1; }
-}
 @keyframes brillo {
   0%, 100% { opacity: 0.55; scale: 1; }
   50% { opacity: 0.9; scale: 1.08; }
