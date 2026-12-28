@@ -79,7 +79,7 @@ export default function Inicio() {
 
       {/* ================= MARQUESINA ================= */}
       <div className="relative z-10 -mt-8 -rotate-2 bg-fucsia py-4 text-2xl sm:text-4xl shadow-2xl">
-        <Marquesina items={['Los Hermanos Rosario', 'Desfile hípico', 'Banda Vega', 'Rodeos MTN', 'Luz Alvarado', 'FM de Zacapa', 'Ecos Manzaneros', 'Los Jhosse Lora', 'Tradiciones taxistecas']} />
+        <Marquesina items={['Los Hermanos Rosario', 'Desfile hípico', 'Banda Vega', 'Rodeos MTN', 'Luz Alvarado', 'FM de Zacapa', 'Ecos Manzaneros', 'Los Jhosse Lora', 'Lalo Tzul', 'Tradiciones taxistecas']} />
       </div>
       <div className="relative -mt-2 rotate-1 bg-sol py-3 text-xl sm:text-2xl text-noche">
         <Marquesina items={['Taxifer 2027', '9 — 16 de enero', 'Taxisco, Santa Rosa', '¡Te esperamos!']} />
