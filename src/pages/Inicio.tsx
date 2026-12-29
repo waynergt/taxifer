@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, BookOpen, CalendarDays, Church, Crown, Download, Flag, MapPin, Music, Sparkles, Ticket, Trophy, Waves, Coffee, Wheat } from 'lucide-react'
 import LogoSticker from '../components/logos/LogoSticker'
@@ -84,6 +85,8 @@ export default function Inicio() {
       <div className="relative -mt-2 rotate-1 bg-sol py-3 text-xl sm:text-2xl text-noche">
         <Marquesina items={['Taxifer 2027', '11 — 16 de enero', 'Taxisco, Santa Rosa', '¡Te esperamos!']} />
       </div>
+
+      <VideoMuyPronto />
 
       {/* ================= 15 DE ENERO · CONCIERTO ================= */}
       <section className="relative py-24 sm:py-32 overflow-hidden">
@@ -347,6 +350,41 @@ export default function Inicio() {
         </div>
       </section>
     </>
+  )
+}
+
+/** Teaser "Muy pronto": vertical en celular y horizontal en pantallas anchas (se decide al abrir la página, para no cortar el video al girar el teléfono) */
+function VideoMuyPronto() {
+  const [ancho] = useState(() => matchMedia('(min-width: 768px)').matches)
+  const archivo = `/videos/muy-pronto-${ancho ? 'horizontal' : 'vertical'}`
+  return (
+    <section className="relative pt-24 pb-20 sm:pt-32 sm:pb-24">
+      <div className="mx-auto max-w-6xl px-4 text-center">
+        <Revelar>
+          <h2 className="font-display text-4xl font-black leading-[0.95] tracking-tight sm:text-6xl">
+            Algo grande
+            <span className="mt-1 block -rotate-2 font-script text-5xl font-normal text-sol sm:text-7xl">viene en camino</span>
+          </h2>
+          <p className="mt-5 text-lg text-white/75">Dale play y súbele el volumen.</p>
+        </Revelar>
+        <video
+          {...{ loading: 'lazy' }}
+          controls
+          playsInline
+          preload="none"
+          poster={`${archivo}.webp`}
+          width={ancho ? 1280 : 720}
+          height={ancho ? 720 : 1280}
+          aria-label="Video de suspenso de Taxifer 2027: muy pronto, programa general de actividades, enero 2027"
+          className="mx-auto mt-10 h-auto max-h-[85svh] w-auto max-w-full rounded-3xl bg-black shadow-[0_24px_60px_rgba(0,0,0,0.5)] ring-1 ring-white/15"
+        >
+          <source src={`${archivo}.mp4`} type="video/mp4" />
+        </video>
+        <a href={`${archivo}.mp4`} download="taxifer2027-muy-pronto.mp4" className="relative mt-10 inline-flex items-center gap-2 rounded-full bg-sol px-7 py-3.5 font-bold text-noche transition-transform hover:-translate-y-1">
+          <Download size={20} /> Descargar video
+        </a>
+      </div>
+    </section>
   )
 }
 
