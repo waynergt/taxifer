@@ -172,7 +172,16 @@ export default function Inicio() {
             </Link>
           </Revelar>
         </div>
-        <div className="relative mx-auto mt-16 max-w-6xl px-4">
+        <div className="relative mx-auto mt-20 max-w-6xl px-4 text-center">
+          <Revelar>
+            <h3 className="font-display text-4xl font-black leading-[0.95] tracking-tight sm:text-5xl">
+              Prepárate
+              <span className="mt-1 block -rotate-2 font-script text-5xl font-normal text-naranja sm:text-6xl">para el desfile</span>
+            </h3>
+          </Revelar>
+          <VideoFeria nombre="desfile-hipico" descripcion="Video de invitación al Desfile Hípico Taxifer 2027: miércoles 13 de enero, 10:00 a. m., de El Trébol (La Crucita) a la Escuela Federal" boton="bg-noche text-white" />
+        </div>
+        <div className="relative mx-auto mt-20 max-w-6xl px-4">
           <Revelar>
             <img src="/eventos/recorrido-desfile-hipico.webp" alt="Mapa del recorrido: inicio en El Trébol (La Crucita), iglesia parroquial, Municipalidad, mercado municipal, Centro de Salud y fin en la escuela federal" width={1600} height={900} loading="lazy" className="h-auto w-full rounded-2xl sm:rounded-[2rem]" />
             <ol className="mt-6 grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -353,10 +362,34 @@ export default function Inicio() {
   )
 }
 
-/** Teaser "Muy pronto": vertical en celular y horizontal en pantallas anchas (se decide al abrir la página, para no cortar el video al girar el teléfono) */
-function VideoMuyPronto() {
+/** Video de la feria: vertical en celular y horizontal en pantallas anchas (se decide al abrir la página, para no cortar el video al girar el teléfono).
+    Usa public/videos/<nombre>-vertical y <nombre>-horizontal, en .mp4 y .webp (portada). */
+function VideoFeria({ nombre, descripcion, boton }: { nombre: string; descripcion: string; boton: string }) {
   const [ancho] = useState(() => matchMedia('(min-width: 768px)').matches)
-  const archivo = `/videos/muy-pronto-${ancho ? 'horizontal' : 'vertical'}`
+  const archivo = `/videos/${nombre}-${ancho ? 'horizontal' : 'vertical'}`
+  return (
+    <>
+      <video
+        {...{ loading: 'lazy' }}
+        controls
+        playsInline
+        preload="none"
+        poster={`${archivo}.webp`}
+        width={ancho ? 1280 : 720}
+        height={ancho ? 720 : 1280}
+        aria-label={descripcion}
+        className="mx-auto mt-10 h-auto max-h-[85svh] w-auto max-w-full rounded-3xl bg-black shadow-[0_24px_60px_rgba(0,0,0,0.5)] ring-1 ring-white/15"
+      >
+        <source src={`${archivo}.mp4`} type="video/mp4" />
+      </video>
+      <a href={`${archivo}.mp4`} download={`taxifer2027-${nombre}.mp4`} className={`relative mt-10 inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-bold transition-transform hover:-translate-y-1 ${boton}`}>
+        <Download size={20} /> Descargar video
+      </a>
+    </>
+  )
+}
+
+function VideoMuyPronto() {
   return (
     <section className="relative pt-24 pb-20 sm:pt-32 sm:pb-24">
       <div className="mx-auto max-w-6xl px-4 text-center">
@@ -367,22 +400,7 @@ function VideoMuyPronto() {
           </h2>
           <p className="mt-5 text-lg text-white/75">Dale play y súbele el volumen.</p>
         </Revelar>
-        <video
-          {...{ loading: 'lazy' }}
-          controls
-          playsInline
-          preload="none"
-          poster={`${archivo}.webp`}
-          width={ancho ? 1280 : 720}
-          height={ancho ? 720 : 1280}
-          aria-label="Video de suspenso de Taxifer 2027: muy pronto, programa general de actividades, enero 2027"
-          className="mx-auto mt-10 h-auto max-h-[85svh] w-auto max-w-full rounded-3xl bg-black shadow-[0_24px_60px_rgba(0,0,0,0.5)] ring-1 ring-white/15"
-        >
-          <source src={`${archivo}.mp4`} type="video/mp4" />
-        </video>
-        <a href={`${archivo}.mp4`} download="taxifer2027-muy-pronto.mp4" className="relative mt-10 inline-flex items-center gap-2 rounded-full bg-sol px-7 py-3.5 font-bold text-noche transition-transform hover:-translate-y-1">
-          <Download size={20} /> Descargar video
-        </a>
+        <VideoFeria nombre="muy-pronto" descripcion="Video de suspenso de Taxifer 2027: muy pronto, programa general de actividades, enero 2027" boton="bg-sol text-noche" />
       </div>
     </section>
   )
