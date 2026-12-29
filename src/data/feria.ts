@@ -6,8 +6,8 @@ export const FERIA = {
   nombre: 'Taxifer',
   anio: 2027,
   lema: 'Con fe, tradición y el corazón de Taxisco',
-  inicio: '2027-01-09T19:00:00-06:00', // inicio de la cuenta regresiva
-  fechasTexto: '9 al 16 de enero, 2027',
+  inicio: '2027-01-11T00:00:00-06:00', // inicio de la cuenta regresiva
+  fechasTexto: '11 al 16 de enero, 2027',
   diaPrincipal: '15 de enero',
   lugar: 'Taxisco, Santa Rosa, Guatemala',
   organiza: 'Municipalidad de Taxisco',
@@ -36,7 +36,7 @@ export const CATEGORIAS: Record<Categoria, { nombre: string; color: string; text
 export interface Evento {
   id: string
   fecha: string // AAAA-MM-DD
-  hora: string // 24h  HH:MM
+  hora?: string // 24h  HH:MM · sin hora = "Hora por confirmar"
   titulo: string
   lugar: string
   categoria: Categoria
@@ -51,11 +51,8 @@ export interface Evento {
 /* confirmado: true  = dato dado por la organización
    confirmado: false = provisional (viene del programa del año pasado) y sale "Por confirmar" */
 export const EVENTOS: Evento[] = [
-  { id: 'coronacion', fecha: '2027-01-09', hora: '19:00', titulo: 'Velada de Elección y Coronación de la Reina Taxifer 2027', lugar: 'Salón Municipal', categoria: 'cultura', confirmado: false, destacado: true, detalle: 'La noche más elegante de la feria: presentación de candidatas, traje típico, traje de gala y coronación.' },
-
-  { id: 'inauguracion', fecha: '2027-01-10', hora: '08:00', titulo: 'Misa de Acción de Gracias e Inauguración oficial', lugar: 'Iglesia parroquial y Plaza Municipal', categoria: 'fe', confirmado: false },
-
   { id: 'futbol-master', fecha: '2027-01-11', hora: '09:00', titulo: 'Cuadrangular de Fútbol Máster', lugar: 'Estadio Municipal', categoria: 'deporte', confirmado: false },
+  { id: 'coronacion', fecha: '2027-01-11', titulo: 'Velada de Elección y Coronación de la Reina Taxifer 2027', lugar: 'Taxisco, Santa Rosa', categoria: 'cultura', confirmado: true, destacado: true, detalle: 'La noche que abre la feria. Muy pronto, la hora y el lugar.' },
 
   { id: 'copa-12', fecha: '2027-01-12', hora: '09:00', titulo: 'Tradicional Copa 12 de Enero', lugar: 'Estadio Municipal', categoria: 'deporte', confirmado: false },
   { id: 'baile-social', fecha: '2027-01-12', hora: '20:00', titulo: 'Baile Social con Ecos Manzaneros', lugar: 'Salón Municipal', categoria: 'musica', confirmado: true, destacado: true, detalle: 'Noche de gala con la Marimba Orquesta Ecos Manzaneros.', etiquetas: ['Entrada gratis', 'Traje formal'], invitacion: '12-baile-social' },
@@ -97,6 +94,7 @@ export const INVITACIONES: { archivo: string; titulo: string; fecha: string }[] 
   { archivo: '16-artistas-invitados', titulo: 'Desfile · Artistas e invitados', fecha: '16 de enero' },
   { archivo: '16-actividades-estadio', titulo: 'Actividades en el estadio', fecha: '16 de enero' },
   { archivo: '16-los-jhosse-lora', titulo: 'Los Jhosse Lora', fecha: '16 de enero' },
+  { archivo: '16-los-jhosse-lora-estudio', titulo: 'Los Jhosse Lora y Lalo Tzul', fecha: '16 de enero' },
 ]
 
 const DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado']
@@ -107,7 +105,8 @@ export function infoDia(fecha: string) {
   return { num: d, dia: DIAS[dt.getUTCDay()], corto: DIAS[dt.getUTCDay()].slice(0, 3), mes: 'Enero' }
 }
 
-export function hora12(h: string) {
+export function hora12(h?: string) {
+  if (!h) return 'Hora por confirmar'
   const [hh, mm] = h.split(':').map(Number)
   const suf = hh >= 12 ? 'p. m.' : 'a. m.'
   const h12 = hh % 12 === 0 ? 12 : hh % 12
@@ -119,13 +118,15 @@ export const FECHAS = Array.from(new Set(EVENTOS.map((e) => e.fecha))).sort()
 /** Descarga un .ics para agregar el evento al calendario del teléfono */
 export function descargarICS(e: Evento) {
   const [y, m, d] = e.fecha.split('-')
-  const [hh, mm] = e.hora.split(':')
-  const ini = `${y}${m}${d}T${hh}${mm}00`
-  const finH = String(Math.min(23, Number(hh) + 2)).padStart(2, '0')
-  const fin = `${y}${m}${d}T${finH}${mm}00`
+  let cuando = [`DTSTART;VALUE=DATE:${y}${m}${d}`] // sin hora: todo el día
+  if (e.hora) {
+    const [hh, mm] = e.hora.split(':')
+    const finH = String(Math.min(23, Number(hh) + 2)).padStart(2, '0')
+    cuando = [`DTSTART;TZID=America/Guatemala:${y}${m}${d}T${hh}${mm}00`, `DTEND;TZID=America/Guatemala:${y}${m}${d}T${finH}${mm}00`]
+  }
   const ics = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Taxifer 2027//ES', 'BEGIN:VEVENT',
-    `UID:${e.id}@taxifer2027`, `DTSTART;TZID=America/Guatemala:${ini}`, `DTEND;TZID=America/Guatemala:${fin}`,
+    `UID:${e.id}@taxifer2027`, ...cuando,
     `SUMMARY:${e.titulo} · Taxifer 2027`, `LOCATION:${e.lugar}, Taxisco, Santa Rosa`,
     `DESCRIPTION:${e.detalle ?? 'Feria Titular de Taxisco 2027'}`, 'END:VEVENT', 'END:VCALENDAR',
   ].join('\r\n')

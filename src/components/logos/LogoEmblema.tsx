@@ -35,7 +35,7 @@ const LogoEmblema = forwardRef<SVGSVGElement, Props>(function LogoEmblema({ clas
       <g className={girarAro ? 'anim-girar' : undefined} style={girarAro ? { transformOrigin: '320px 320px', transformBox: 'view-box', animationDuration: '80s' } : undefined}>
         <text fontFamily="'Unbounded', sans-serif" fontWeight="700" fontSize="27" letterSpacing="5.5" fill="#ffc93c">
           <textPath href={`#${id('aro')}`} startOffset="0" textLength="1605" lengthAdjust="spacing">
-            FERIA TITULAR ✦ TAXISCO, SANTA ROSA ✦ GUATEMALA ✦ 9—16 ENERO ✦
+            FERIA TITULAR ✦ TAXISCO, SANTA ROSA ✦ GUATEMALA ✦ 11—16 ENERO ✦
           </textPath>
         </text>
       </g>

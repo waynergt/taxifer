@@ -27,7 +27,7 @@ npm run dev
 Al pegar el link en WhatsApp/Facebook/X aparece `public/og-taxifer2027.png` (1200×630).
 - Diseño: `src/og/TarjetaCompartir.tsx` (usa el lema de `feria.ts`).
 - Para regenerarla: `npm run dev` y luego
-  `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=4000 --screenshot=public/og-taxifer2027.png http://localhost:5173/og.html`
+  `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=4000 --screenshot=public/og-taxifer2027.png http://localhost:5173/og.html` (al cambiarla, subir el `?v=` en `index.html`)
 - En Vercel la dirección completa de la imagen se toma sola del dominio; si usas dominio propio, agrega la variable `SITE_URL` (ej. `https://taxifer2027.com`).
 
 ## Publicar

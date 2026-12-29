@@ -160,7 +160,7 @@ const PosterFiesta = forwardRef<HTMLDivElement, Props>(function PosterFiesta({ d
               </>
             ) : (
               <>
-                <div style={{ fontFamily: fuente, fontWeight: 900, fontSize: compacto ? 70 : 92, lineHeight: 0.95 }}>9—16</div>
+                <div style={{ fontFamily: fuente, fontWeight: 900, fontSize: compacto ? 70 : 92, lineHeight: 0.95 }}>11—16</div>
                 <div style={{ fontFamily: "'Kaushan Script', cursive", fontSize: 48, color: '#ff2d87', lineHeight: 1.1 }}>de enero</div>
                 <div style={{ fontFamily: fuente, fontWeight: 700, fontSize: 24, letterSpacing: '0.2em', color: f.b }}>2027</div>
               </>
@@ -206,7 +206,7 @@ const PosterFiesta = forwardRef<HTMLDivElement, Props>(function PosterFiesta({ d
 
       {/* cinta inferior */}
       <div style={{ position: 'absolute', left: -40, right: -40, bottom: compacto ? 22 : 34, transform: 'rotate(-2deg)', background: NOCHE, color: f.acento, fontFamily: fuente, fontWeight: 900, fontSize: 24, letterSpacing: '0.08em', whiteSpace: 'nowrap', padding: '12px 0', textAlign: 'center' }}>
-        TAXIFER 2027 ✦ FERIA TITULAR ✦ 9—16 ENERO ✦ ¡TE ESPERAMOS! ✦ TAXIFER 2027 ✦ FERIA TITULAR
+        TAXIFER 2027 ✦ FERIA TITULAR ✦ 11—16 ENERO ✦ ¡TE ESPERAMOS! ✦ TAXIFER 2027 ✦ FERIA TITULAR
       </div>
       <div className="franja" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 14 }} />
     </div>

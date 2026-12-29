@@ -303,7 +303,7 @@ export default function Publicidad() {
               </div>
               <div className="bg-noche-2 px-3 py-2">
                 <p className="truncate text-xs font-bold">{ETIQUETAS[p.id] ?? p.titulo}</p>
-                <p className="truncate text-[11px] text-white/50">{p.dia ? `${p.diaSemana} ${p.dia} de ${p.mes.toLowerCase()}` : '9 al 16 de enero'}</p>
+                <p className="truncate text-[11px] text-white/50">{p.dia ? `${p.diaSemana} ${p.dia} de ${p.mes.toLowerCase()}` : '11 al 16 de enero'}</p>
               </div>
             </button>
           ))}

@@ -77,7 +77,7 @@ export const PAGINAS: { titulo: string; nodo: ReactNode }[] = [
           <div className="mt-[3cqw] mx-auto w-[68%]"><LogoSticker className="w-full drop-shadow-[0_3cqw_3cqw_rgba(0,0,0,0.4)]" /></div>
           <p className="mt-[3cqw] text-center font-serif italic text-[4.5cqw] leading-tight">{FERIA.lema}</p>
           <div className="mt-auto space-y-[2cqw]">
-            {[['Especial', 'Desfile hípico: el orgullo que galopa'], ['15 de enero', 'Los Hermanos Rosario en Taxisco'], ['Programa', '8 días de fiesta, día por día']].map(([k, t]) => (
+            {[['Especial', 'Desfile hípico: el orgullo que galopa'], ['15 de enero', 'Los Hermanos Rosario en Taxisco'], ['Programa', '6 días de fiesta, día por día']].map(([k, t]) => (
               <div key={k} className="flex items-baseline gap-[2cqw]">
                 <span className="shrink-0 rounded-full bg-sol px-[2cqw] py-[0.5cqw] text-[2.2cqw] font-black uppercase text-noche">{k}</span>
                 <span className="font-display font-bold text-[3.1cqw] leading-tight">{t}</span>
@@ -85,7 +85,7 @@ export const PAGINAS: { titulo: string; nodo: ReactNode }[] = [
             ))}
           </div>
           <div className="mt-[4cqw] flex items-end justify-between">
-            <span className="font-display font-black text-[4cqw] leading-none">9—16<br /><span className="text-[2.6cqw] font-bold tracking-[0.4cqw]">ENERO</span></span>
+            <span className="font-display font-black text-[4cqw] leading-none">11—16<br /><span className="text-[2.6cqw] font-bold tracking-[0.4cqw]">ENERO</span></span>
             <span className="text-[2.4cqw] font-bold uppercase tracking-[0.3cqw]">Taxisco, Santa Rosa</span>
           </div>
         </div>
@@ -267,7 +267,7 @@ export const PAGINAS: { titulo: string; nodo: ReactNode }[] = [
           <div className="mt-[5cqw] relative aspect-[4/3] rounded-[4cqw] bg-[repeating-linear-gradient(45deg,#fff_0_2cqw,#ffe9c2_2cqw_4cqw)] ring-[0.6cqw] ring-sol flex flex-col items-center justify-center text-center">
             <span className="text-[11cqw]">👑</span>
             <p className="font-display font-black text-[3.6cqw]">Fotografía oficial</p>
-            <p className="text-[2.6cqw] text-noche/60 px-[8cqw]">Espacio reservado para la foto de la reina electa la noche del 9 de enero.</p>
+            <p className="text-[2.6cqw] text-noche/60 px-[8cqw]">Espacio reservado para la foto de la reina electa la noche del 11 de enero.</p>
           </div>
           <div className="mt-[4cqw] grid grid-cols-5 gap-[2cqw]">
             {Array.from({ length: 5 }, (_, i) => (
@@ -288,7 +288,8 @@ export const PAGINAS: { titulo: string; nodo: ReactNode }[] = [
         <div className="p-[7cqw]">
           <p className="font-script text-[7cqw] text-turquesa -rotate-2">Programa de</p>
           <h2 className="-mt-[1cqw] mb-[5cqw] font-display font-black uppercase text-[9cqw] leading-none text-noche">Actividades</h2>
-          <ProgramaDias fechas={FECHAS.slice(0, 4)} />
+          <ProgramaDias fechas={FECHAS.slice(0, 2)} />
+          <img src="/invitaciones/12-baile-social.webp" alt="Invitación al Baile Social" className="mx-auto mt-[4cqw] w-[27cqw] rounded-[2cqw]" />
         </div>
       </Pagina>
     ),
@@ -301,7 +302,7 @@ export const PAGINAS: { titulo: string; nodo: ReactNode }[] = [
       <Pagina className="bg-white" num={10}>
         <div className="h-[1.6cqw] franja" />
         <div className="p-[7cqw]">
-          <ProgramaDias fechas={FECHAS.slice(4, 6)} />
+          <ProgramaDias fechas={FECHAS.slice(2, 4)} />
           <div className="mt-[6cqw] grid grid-cols-2 gap-[3cqw]">
             <img src="/invitaciones/13-desfile-hipico.webp" alt="Invitación al Desfile Hípico" className="h-[40cqw] w-full rounded-[2cqw] object-cover object-top" />
             <img src="/invitaciones/13-y-14-rodeo.webp" alt="Invitación al rodeo" className="h-[40cqw] w-full rounded-[2cqw] object-cover object-top" />
@@ -318,7 +319,7 @@ export const PAGINAS: { titulo: string; nodo: ReactNode }[] = [
       <Pagina className="bg-white" num={11}>
         <div className="h-[1.6cqw] franja" />
         <div className="p-[7cqw]">
-          <ProgramaDias fechas={FECHAS.slice(6)} />
+          <ProgramaDias fechas={FECHAS.slice(4)} />
           <p className="mt-[3cqw] rounded-[2cqw] bg-crema p-[2.4cqw] text-[2.4cqw] text-noche/70">
             * Actividad por confirmar. Consulta la versión actualizada en la web oficial de Taxifer {FERIA.anio}.
           </p>

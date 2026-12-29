@@ -31,7 +31,6 @@ export interface DatosPost {
 
 const TITULOS: Record<string, [string, string]> = {
   coronacion: ['Elección y coronación', 'Reina Taxifer 2027'],
-  inauguracion: ['Misa de acción de gracias', 'Inauguración oficial'],
   hipico: ['Tradicional', 'Desfile Hípico'],
   'rodeo-1': ['La leyenda del', 'Rodeo MTN y FJB'],
   'futbol-master': ['Cuadrangular', 'Fútbol Máster'],
@@ -65,7 +64,7 @@ export function postDeEvento(e: Evento): DatosPost {
     dia: String(d).padStart(2, '0'),
     diaSemana: DIAS[dow],
     mes: 'Enero',
-    hora: `${e.hora} Hrs.`,
+    hora: e.hora ? `${e.hora} Hrs.` : 'Muy pronto',
     lugar: e.lugar,
   }
 }
@@ -78,7 +77,7 @@ export const POSTS_BASE: DatosPost[] = [
     ante: 'Feria titular',
     titulo: 'Taxifer 2027',
     dia: '',
-    diaSemana: 'Del 9 al 16',
+    diaSemana: 'Del 11 al 16',
     mes: 'de enero, 2027',
     hora: '¡Te esperamos!',
     lugar: 'Taxisco, Santa Rosa',
@@ -93,11 +92,11 @@ export const POSTS_BASE: DatosPost[] = [
     nombre: 'Nombre',
     apellido: 'Apellido',
     nota: 'La elegancia de nuestras raíces, el orgullo de nuestras tradiciones y la ilusión de una nueva generación que celebra la grandeza de Taxisco.',
-    dia: '09',
-    diaSemana: 'Sábado',
+    dia: '11',
+    diaSemana: 'Lunes',
     mes: 'Enero',
-    hora: '19:00 Hrs.',
-    lugar: 'Salón Municipal',
+    hora: 'Muy pronto',
+    lugar: 'Taxisco, Santa Rosa',
   },
 ]
 

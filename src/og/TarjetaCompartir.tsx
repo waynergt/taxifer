@@ -78,13 +78,13 @@ export default function TarjetaCompartir() {
           </div>
         </div>
 
-        <div style={{ marginTop: 18, fontFamily: unb, fontWeight: 700, fontSize: 19, letterSpacing: '0.16em', color: '#ffc93c' }}>FERIA TITULAR · SANTA ROSA</div>
-        <div style={{ fontFamily: unb, fontWeight: 900, fontSize: 100, lineHeight: 0.95, marginTop: 8, textShadow: Array.from({ length: 7 }, (_, i) => `${i + 1}px ${i + 1}px 0 #ff2d87`).join(',') }}>
-          9—16
+        <div style={{ marginTop: 12, fontFamily: unb, fontWeight: 700, fontSize: 19, letterSpacing: '0.16em', color: '#ffc93c' }}>FERIA TITULAR · SANTA ROSA</div>
+        <div style={{ fontFamily: unb, fontWeight: 900, fontSize: 92, lineHeight: 0.95, marginTop: 4, textShadow: Array.from({ length: 7 }, (_, i) => `${i + 1}px ${i + 1}px 0 #ff2d87`).join(',') }}>
+          11—16
         </div>
         <div style={{ fontFamily: unb, fontWeight: 900, fontSize: 44, lineHeight: 1.05, marginTop: 6 }}>DE ENERO 2027</div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 26 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 18 }}>
           <Chip fondo="#ff7a1a">🐎 Desfile hípico</Chip>
           <Chip fondo="#ffc93c" color={NOCHE}>🎤 15 ene · Hermanos Rosario</Chip>
         </div>

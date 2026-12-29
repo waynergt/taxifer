@@ -176,7 +176,7 @@ export default function Marca() {
             ['Kaushan Script', 'Script · acentos y emoción', 'font-script text-6xl text-fucsia', '¡Viva la feria!'],
             ['Unbounded Black', 'Display · títulos y cifras', 'font-display font-black text-5xl uppercase', 'Desfile 2027'],
             ['Fraunces Italic', 'Serif editorial · revista y frases', 'font-serif italic text-5xl text-sol', 'Con fe y tradición'],
-            ['Bricolage Grotesque', 'Texto · párrafos y botones', 'font-sans text-3xl font-semibold', 'Del 9 al 16 de enero en Taxisco, Santa Rosa.'],
+            ['Bricolage Grotesque', 'Texto · párrafos y botones', 'font-sans text-3xl font-semibold', 'Del 11 al 16 de enero en Taxisco, Santa Rosa.'],
           ].map(([n, u, cls, ej], i) => (
             <Revelar key={n} delay={i * 60}>
               <div className="h-full rounded-3xl bg-noche-2 p-7 ring-1 ring-white/10">
@@ -204,7 +204,7 @@ export default function Marca() {
             <div className="aspect-square rounded-3xl overflow-hidden relative bg-[radial-gradient(120%_90%_at_50%_120%,#ff7a1a,#ff2d87_30%,#7b3ff2_55%,#0a1033_85%)] p-6 flex flex-col items-center justify-between text-center">
               <LogoSticker className="w-4/5" capas={12} />
               <div className="scale-75 -my-4"><CuentaRegresiva compacta /></div>
-              <p className="font-display font-black text-sm uppercase tracking-[0.25em]">9—16 enero · Taxisco</p>
+              <p className="font-display font-black text-sm uppercase tracking-[0.25em]">11—16 enero · Taxisco</p>
             </div>
             <p className="mt-2 text-sm text-white/60">Post 1:1 · Cuenta regresiva</p>
           </Revelar>

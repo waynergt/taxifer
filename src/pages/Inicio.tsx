@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, BookOpen, CalendarDays, Church, Crown, Flag, MapPin, Music, Sparkles, Ticket, Trophy, Waves, Coffee, Wheat } from 'lucide-react'
+import { ArrowRight, BookOpen, CalendarDays, Church, Crown, Download, Flag, MapPin, Music, Sparkles, Ticket, Trophy, Waves, Coffee, Wheat } from 'lucide-react'
 import LogoSticker from '../components/logos/LogoSticker'
 import { Confeti, CuentaRegresiva, Inclinar, Marquesina, PapelPicado, Revelar, TituloSeccion } from '../components/ui'
 import GaleriaInvitaciones from '../components/Invitaciones'
@@ -58,11 +58,11 @@ export default function Inicio() {
             </span>
           </div>
           {HAY_PENDIENTES && (
-            <p className="mt-3 text-xs text-white/60">Ya hay actividades confirmadas del 12 al 16 de enero</p>
+            <p className="mt-3 text-xs text-white/60">Ya hay actividades confirmadas del 11 al 16 de enero</p>
           )}
 
           <div className="anim-entrar mt-10" style={{ animationDelay: '600ms' }}>
-            <p className="mb-4 text-xs font-bold uppercase tracking-[0.35em] text-white/80">Faltan para la gran inauguración</p>
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.35em] text-white/80">Faltan para que empiece la feria</p>
             <CuentaRegresiva />
           </div>
 
@@ -82,7 +82,7 @@ export default function Inicio() {
         <Marquesina items={['Los Hermanos Rosario', 'Desfile hípico', 'Banda Vega', 'Rodeos MTN', 'Luz Alvarado', 'FM de Zacapa', 'Ecos Manzaneros', 'Los Jhosse Lora', 'Lalo Tzul', 'Tradiciones taxistecas']} />
       </div>
       <div className="relative -mt-2 rotate-1 bg-sol py-3 text-xl sm:text-2xl text-noche">
-        <Marquesina items={['Taxifer 2027', '9 — 16 de enero', 'Taxisco, Santa Rosa', '¡Te esperamos!']} />
+        <Marquesina items={['Taxifer 2027', '11 — 16 de enero', 'Taxisco, Santa Rosa', '¡Te esperamos!']} />
       </div>
 
       {/* ================= 15 DE ENERO · CONCIERTO ================= */}
@@ -165,7 +165,7 @@ export default function Inicio() {
           </Revelar>
           <Revelar delay={150}>
             <Link to="/programa?cat=hipico" className="group block">
-              <img src="/invitaciones/13-y-14-rodeo.webp" alt="Rodeo, miércoles 13 y jueves 14 de enero, 17:00, Coliseo Municipal. Rodeos MTN y Ganadería FJB" width={1080} height={1350} loading="lazy" className="mx-auto h-auto w-full max-w-md rounded-[2rem] shadow-[0_24px_50px_rgba(10,16,51,0.3)] transition-transform group-hover:-translate-y-1" />
+              <img src="/invitaciones/13-desfile-hipico.webp" alt="Invitación al Desfile Hípico, miércoles 13 de enero, 10:00 a. m., salida en El Trébol (La Crucita)" width={1080} height={1350} loading="lazy" className="mx-auto h-auto w-full max-w-md rounded-[2rem] shadow-[0_24px_50px_rgba(10,16,51,0.3)] transition-transform group-hover:-translate-y-1" />
             </Link>
           </Revelar>
         </div>
@@ -184,11 +184,32 @@ export default function Inicio() {
         </div>
       </section>
 
+      {/* ================= RODEO · VIDEO ================= */}
+      <section className="relative overflow-hidden bg-naranja py-24 text-noche sm:py-32">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 md:grid-cols-2">
+          <Revelar>
+            <p className="-rotate-2 font-script text-5xl text-white drop-shadow-[2px_3px_0_#0a1033]">La leyenda del</p>
+            <h2 className="mt-1 font-display text-6xl font-black uppercase leading-none tracking-tight sm:text-7xl">Rodeo</h2>
+            <p className="mt-6 max-w-md text-lg font-semibold">Rodeos MTN y Ganadería FJB, dos tardes seguidas en Taxisco.</p>
+            <p className="mt-6 font-display text-2xl font-black leading-snug">Miércoles 13 y jueves 14<br />5:00 p. m.</p>
+            <p className="mt-2 text-lg">Coliseo Municipal</p>
+            <a href="/videos/rodeo-mtn-fjb.mp4" download="taxifer2027-rodeo-13-y-14-enero.mp4" className="mt-8 inline-flex items-center gap-2 rounded-full bg-noche px-7 py-3.5 font-bold text-white transition-transform hover:-translate-y-1">
+              <Download size={20} /> Descargar video
+            </a>
+          </Revelar>
+          <Revelar delay={150}>
+            <video controls playsInline preload="none" poster="/videos/rodeo-mtn-fjb.webp" width={720} height={1280} aria-label="Video de invitación al rodeo, 13 y 14 de enero, 5:00 p. m., Coliseo Municipal" className="mx-auto h-auto max-h-[85svh] w-auto max-w-full rounded-3xl bg-noche shadow-[0_24px_50px_rgba(10,16,51,0.35)]">
+              <source src="/videos/rodeo-mtn-fjb.mp4" type="video/mp4" />
+            </video>
+          </Revelar>
+        </div>
+      </section>
+
       {/* ================= PROGRAMA EN BREVE ================= */}
       <section className="relative py-24 sm:py-32">
         <div className="mx-auto max-w-6xl px-4">
-          <TituloSeccion etiqueta="8 días de fiesta" titulo="Así se vive" script="la feria" />
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <TituloSeccion etiqueta="6 días de fiesta" titulo="Así se vive" script="la feria" />
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
             {FECHAS.map((f, i) => {
               const d = infoDia(f)
               const evs = EVENTOS.filter((e) => e.fecha === f)
