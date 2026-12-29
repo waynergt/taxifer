@@ -298,7 +298,7 @@ export default function Inicio() {
           {([
             [<Crown key="c" />, 'Coronación', 'Elección de la Reina Taxifer 2027', 'from-sol to-naranja', 'text-noche'],
             [<Church key="ch" />, 'Fe y tradición', 'Alborada, misa solemne y devoción', 'from-morado to-cielo', 'text-white'],
-            [<Trophy key="t" />, 'Deportes', 'Fútbol, Copa 12 de Enero y baloncesto', 'from-turquesa to-cielo', 'text-noche'],
+            [<Trophy key="t" />, 'Deportes', 'Copa 12, fútbol U12 y U14, tiro con arco y baloncesto', 'from-turquesa to-cielo', 'text-noche'],
             [<Music key="b" />, 'Bailes', 'Ecos Manzaneros y FM de Zacapa, entrada gratis', 'from-fucsia to-naranja', 'text-white'],
           ] as [ReactNode, string, string, string, string][]).map(([icono, t, d, grad, txt], i) => (
             <Revelar key={t} delay={i * 90}>

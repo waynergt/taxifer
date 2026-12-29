@@ -290,7 +290,7 @@ export const PAGINAS: { titulo: string; nodo: ReactNode }[] = [
           <p className="font-script text-[7cqw] text-turquesa -rotate-2">Programa de</p>
           <h2 className="-mt-[1cqw] mb-[5cqw] font-display font-black uppercase text-[9cqw] leading-none text-noche">Actividades</h2>
           <ProgramaDias fechas={FECHAS.slice(0, 2)} />
-          <img src="/invitaciones/12-baile-social.webp" alt="Invitación al Baile Social" className="mx-auto mt-[4cqw] w-[27cqw] rounded-[2cqw]" />
+          <img src="/invitaciones/12-baile-social.webp" alt="Invitación al Baile Social" className="mx-auto mt-[4cqw] w-[24cqw] rounded-[2cqw]" />
         </div>
       </Pagina>
     ),
@@ -304,9 +304,9 @@ export const PAGINAS: { titulo: string; nodo: ReactNode }[] = [
         <div className="h-[1.6cqw] franja" />
         <div className="p-[7cqw]">
           <ProgramaDias fechas={FECHAS.slice(2, 4)} />
-          <div className="mt-[6cqw] grid grid-cols-2 gap-[3cqw]">
-            <img src="/invitaciones/13-desfile-hipico.webp" alt="Invitación al Desfile Hípico" className="h-[40cqw] w-full rounded-[2cqw] object-cover object-top" />
-            <img src="/invitaciones/13-y-14-rodeo.webp" alt="Invitación al rodeo" className="h-[40cqw] w-full rounded-[2cqw] object-cover object-top" />
+          <div className="mt-[4cqw] flex justify-center gap-[5cqw]">
+            <img src="/invitaciones/13-desfile-hipico.webp" alt="Invitación al Desfile Hípico" className="w-[24cqw] rounded-[2cqw]" />
+            <img src="/invitaciones/13-y-14-rodeo.webp" alt="Invitación al rodeo" className="w-[24cqw] rounded-[2cqw]" />
           </div>
         </div>
       </Pagina>
