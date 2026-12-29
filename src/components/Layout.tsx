@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Menu, X, MapPin, Mail, MessageCircle } from 'lucide-react'
 import LogoSticker from './logos/LogoSticker'
+import { FirmaMuni, PlacaMuni } from './logos/LogoMuni'
 import { FERIA } from '../data/feria'
 
 const LINKS = [
@@ -9,7 +10,6 @@ const LINKS = [
   { to: '/programa', txt: 'Programa' },
   { to: '/revista', txt: 'Revista' },
   { to: '/publicidad', txt: 'Publicidad' },
-  { to: '/marca', txt: 'Marca' },
 ]
 
 export function Navbar() {
@@ -32,7 +32,7 @@ export function Navbar() {
       <div className="franja h-1" />
       <nav className="mx-auto flex h-16 sm:h-20 max-w-7xl items-center justify-between px-4 sm:px-6">
         <Link to="/" className="flex items-center gap-3" aria-label="Taxifer 2027 inicio">
-          <LogoSticker className="h-12 sm:h-14 w-auto" capas={8} iglesia={false} />
+          <LogoSticker className="h-13 sm:h-[4.25rem] w-auto" capas={8} iglesia={false} />
         </Link>
 
         <ul className="hidden md:flex items-center gap-1 rounded-full bg-white/5 p-1.5 ring-1 ring-white/10">
@@ -51,13 +51,13 @@ export function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden md:flex items-center gap-3">
-          <img src="/logo-muni.png" alt="Municipalidad de Taxisco" className="h-12 w-12 rounded-full bg-white object-contain p-1" />
-        </div>
+        <div className="flex items-center gap-4">
+        <FirmaMuni />
 
         <button className="md:hidden rounded-xl bg-white/10 p-2.5" onClick={() => setAbierto((v) => !v)} aria-label="Menú" aria-expanded={abierto}>
           {abierto ? <X /> : <Menu />}
         </button>
+        </div>
       </nav>
 
       {abierto && (
@@ -88,7 +88,7 @@ export function Footer() {
       <div className="franja absolute inset-x-0 top-0 h-2" />
       <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 md:grid-cols-3">
         <div>
-          <LogoSticker className="h-24 w-auto" capas={10} iglesia={false} />
+          <LogoSticker className="h-52 w-auto" capas={10} />
           <p className="mt-4 max-w-xs text-white/70 leading-relaxed">
             La feria titular de Taxisco, Santa Rosa. Con fe, tradición y la alegría de todo un pueblo.
           </p>
@@ -106,8 +106,8 @@ export function Footer() {
             <a href={FERIA.redes.facebook} target="_blank" rel="noopener noreferrer" className="rounded-2xl bg-white/10 px-5 py-3 font-bold hover:bg-cielo transition-colors">Facebook</a>
             <a href={FERIA.redes.tiktok} target="_blank" rel="noopener noreferrer" className="rounded-2xl bg-white/10 px-5 py-3 font-bold hover:bg-fucsia transition-colors">TikTok</a>
           </div>
-          <div className="mt-6 flex items-center gap-3">
-            <img src="/logo-muni.png" alt="" className="h-14 w-14 rounded-full bg-white object-contain p-1" />
+          <div className="mt-6 flex items-center gap-4">
+            <PlacaMuni className="w-28 rounded-2xl p-2" />
             <span className="text-sm text-white/70">Organiza<br /><b className="text-white">{FERIA.organiza}</b></span>
           </div>
         </div>

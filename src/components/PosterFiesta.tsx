@@ -1,7 +1,7 @@
 import { forwardRef, type CSSProperties } from 'react'
 import EscudoTrazo from './logos/EscudoTrazo'
 import LogoSticker from './logos/LogoSticker'
-import { Ilustracion } from './Poster'
+import { Ilustracion } from './Ilustracion'
 import { FORMATOS, PIE_INSTITUCIONAL, type DatosPost, type Formato } from '../data/publicidad'
 
 /**

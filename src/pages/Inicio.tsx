@@ -36,7 +36,7 @@ export default function Inicio() {
         <Confeti />
         <PapelPicado className="absolute inset-x-0 top-16 sm:top-20 z-10" cantidad={14} />
 
-        <div className="relative z-20 mx-auto flex min-h-[100svh] max-w-6xl flex-col items-center justify-center px-4 pt-40 pb-20 text-center">
+        <div className="relative z-20 mx-auto flex min-h-[100svh] max-w-6xl flex-col items-center justify-center px-4 pt-[calc(8.1vw+7rem)] sm:pt-[calc(8.1vw+8.5rem)] pb-20 text-center">
           <p className="anim-entrar inline-flex items-center gap-2 rounded-full bg-noche/60 px-4 py-2 text-xs sm:text-sm font-bold uppercase tracking-[0.3em] text-sol ring-1 ring-sol/40 backdrop-blur">
             <Sparkles size={16} /> Feria Titular de Taxisco
           </p>

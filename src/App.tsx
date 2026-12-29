@@ -4,7 +4,6 @@ import { Footer, Navbar } from './components/Layout'
 import Inicio from './pages/Inicio'
 import Programa from './pages/Programa'
 import Revista from './pages/Revista'
-import Marca from './pages/Marca'
 import Publicidad from './pages/Publicidad'
 
 function ArribaAlCambiar() {
@@ -25,7 +24,6 @@ export default function App() {
           <Route path="/" element={<Inicio />} />
           <Route path="/programa" element={<Programa />} />
           <Route path="/revista" element={<Revista />} />
-          <Route path="/marca" element={<Marca />} />
           <Route path="/publicidad" element={<Publicidad />} />
           <Route path="*" element={<Inicio />} />
         </Routes>

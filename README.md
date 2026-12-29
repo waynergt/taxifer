@@ -17,11 +17,12 @@ npm run dev
 | Páginas de la revista                   | `src/magazine/Paginas.tsx` (los textos `[entre corchetes]` son pendientes) |
 | Logos                                   | `src/components/logos/` (Sticker 3D con iglesia = principal; `Iglesia.tsx`; `EscudoTrazo.tsx` = escudo municipal en línea) |
 | Textos de las publicaciones             | `src/data/publicidad.ts` (títulos de cada post, pie “Administración 2024 — 2028”) |
-| Diseño de las publicaciones             | `src/components/Poster.tsx` (A · Elegante) · `src/components/PosterFiesta.tsx` (B · Fiesta Taxifer) |
+| Diseño de las publicaciones             | `src/components/PosterFiesta.tsx` (dibujos en `Ilustracion.tsx`) |
 | Colores y tipografías                   | `src/index.css` → `@theme` |
 
 ## Páginas
-- `/` Inicio · `/programa` Programa interactivo (filtros + “Agendar” .ics) · `/revista` Revista flipbook · `/publicidad` Kit de posts por actividad (PNG / .zip, 4:5 · 1:1 · 9:16) · `/marca` Manual de marca con descarga de logos (PNG/SVG)
+- `/` Inicio · `/programa` Programa interactivo (filtros + “Agendar” .ics) · `/revista` Revista flipbook · `/publicidad` Kit de posts por actividad (PNG / .zip, 4:5 · 1:1 · 9:16)
+- El manual de marca (`src/pages/Marca.tsx`) se conserva en el código, pero no está publicado en la web
 
 ## Imagen al compartir el link
 Al pegar el link en WhatsApp/Facebook/X aparece `public/og-taxifer2027.png` (1200×630).

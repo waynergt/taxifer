@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import LogoSticker from '../components/logos/LogoSticker'
+import { PlacaMuni } from '../components/logos/LogoMuni'
 import LogoRueda from '../components/logos/LogoRueda'
 import { Herradura } from '../pages/Inicio'
 import { CATEGORIAS, EVENTOS, FECHAS, FERIA, hora12, infoDia } from '../data/feria'
@@ -144,8 +145,8 @@ export const PAGINAS: { titulo: string; nodo: ReactNode }[] = [
             <p>Les invitamos a vivir la feria con respeto, en paz y en familia. ¡Taxisco les espera!</p>
             <p className="text-[2.6cqw]"><Pendiente>[Texto sugerido · reemplazar por el mensaje oficial del Alcalde]</Pendiente></p>
           </div>
-          <div className="mt-[6cqw] flex items-center gap-[3cqw]">
-            <img src="/logo-muni.png" alt="" className="h-[14cqw] w-[14cqw] rounded-full object-contain ring-1 ring-noche/10" />
+          <div className="mt-[3cqw] flex items-center gap-[3cqw]">
+            <PlacaMuni className="w-[16cqw]" />
             <div>
               <p className="font-display font-black text-[3.4cqw]">Corporación Municipal</p>
               <p className="text-[2.8cqw] text-noche/60">Municipalidad de Taxisco, Santa Rosa</p>
@@ -502,7 +503,7 @@ export const PAGINAS: { titulo: string; nodo: ReactNode }[] = [
           <p className="mt-[2cqw] font-display font-black text-[4cqw] uppercase tracking-[0.3cqw]">{FERIA.fechasTexto}</p>
           <p className="mt-[1cqw] text-[3cqw] text-white/70">{FERIA.lugar}</p>
           <div className="mt-[8cqw] flex items-center gap-[3cqw] text-left">
-            <img src="/logo-muni.png" alt="" className="h-[13cqw] w-[13cqw] rounded-full bg-white object-contain p-[1cqw]" />
+            <PlacaMuni className="w-[22cqw] rounded-[2.5cqw] p-[1.5cqw]" />
             <p className="text-[2.6cqw] text-white/70">Organiza<br /><b className="text-white text-[3.2cqw]">{FERIA.organiza}</b></p>
           </div>
         </div>

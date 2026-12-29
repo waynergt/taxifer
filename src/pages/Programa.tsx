@@ -32,12 +32,12 @@ export default function Programa() {
   return (
     <div className="bg-crema text-noche min-h-screen">
       {/* Encabezado */}
-      <header className="relative overflow-hidden bg-noche text-white pt-36 sm:pt-48 pb-24 grano">
+      <header className="relative overflow-hidden bg-noche text-white pt-[calc(8.1vw+7rem)] sm:pt-[calc(8.1vw+8.5rem)] pb-24 grano">
         <div className="absolute inset-0 bg-[radial-gradient(90%_70%_at_80%_120%,#ff2d87,transparent_60%),radial-gradient(70%_60%_at_0%_100%,#00c2b2,transparent_60%)] opacity-70" />
         <PapelPicado className="absolute inset-x-0 top-16 sm:top-20" cantidad={12} />
         <div className="relative mx-auto max-w-5xl px-4 text-center">
           <p className="font-script text-4xl sm:text-5xl text-sol -rotate-3 anim-pop">Programa de</p>
-          <h1 className="font-display font-black uppercase text-5xl sm:text-8xl tracking-tight leading-[0.9] anim-entrar">Actividades</h1>
+          <h1 className="font-display font-black uppercase text-[min(10.2vw,6rem)] tracking-tight leading-[0.9] anim-entrar">Actividades</h1>
           <p className="mt-5 text-lg text-white/80">{FERIA.fechasTexto} · Taxisco, Santa Rosa</p>
           {HAY_PENDIENTES && (
             <p className="mt-4 inline-block rounded-full bg-sol/15 px-4 py-2 text-sm text-sol ring-1 ring-sol/40">

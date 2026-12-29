@@ -15,7 +15,7 @@ const LogoSticker = forwardRef<SVGSVGElement, Props>(function LogoSticker({ clas
   const id = (s: string) => `${uid}-${s}`
 
   return (
-    <svg ref={ref} viewBox={iglesia ? '0 -300 900 840' : '0 0 900 540'} className={className} role="img" aria-label="Taxifer 2027" xmlns="http://www.w3.org/2000/svg">
+    <svg ref={ref} viewBox={iglesia ? '0 -300 900 840' : '64 44 790 470'} className={className} role="img" aria-label="Taxifer 2027" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id={id('cara')} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#ffffff" />
