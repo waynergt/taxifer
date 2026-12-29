@@ -53,17 +53,17 @@ export interface Evento {
 export const EVENTOS: Evento[] = [
   { id: 'coronacion', fecha: '2027-01-11', titulo: 'Velada de Elección y Coronación de la Reina Taxifer 2027', lugar: 'Taxisco, Santa Rosa', categoria: 'cultura', confirmado: true, destacado: true, detalle: 'La noche que abre la feria. Muy pronto, la hora y el lugar.' },
 
-  { id: 'copa-12', fecha: '2027-01-12', hora: '10:00', titulo: 'Cuadrangular Copa 12', lugar: 'Estadio Municipal', categoria: 'deporte', confirmado: true, detalle: 'Deportivo Las Palmas (Astillero), Willy y sus Amigos (Playa), Real Tempisque (Montaña) y Deportivo Lecheros RS (Central).' },
-  { id: 'tiro-con-arco', fecha: '2027-01-12', hora: '14:00', titulo: 'Presentación de la Academia Municipal de Tiro con Arco', lugar: 'Estadio Municipal', categoria: 'deporte', confirmado: true },
+  { id: 'copa-12', fecha: '2027-01-12', hora: '10:00', titulo: 'Cuadrangular Copa 12', lugar: 'Estadio Municipal', categoria: 'deporte', confirmado: true, detalle: 'Deportivo Las Palmas (Astillero), Willy y sus Amigos (Playa), Real Tempisque (Montaña) y Deportivo Lecheros RS (Central).', invitacion: '12-copa-12' },
+  { id: 'tiro-con-arco', fecha: '2027-01-12', hora: '14:00', titulo: 'Presentación de la Academia Municipal de Tiro con Arco', lugar: 'Estadio Municipal', categoria: 'deporte', confirmado: true, invitacion: '12-tiro-con-arco' },
   { id: 'baile-social', fecha: '2027-01-12', hora: '20:00', titulo: 'Baile Social con Ecos Manzaneros', lugar: 'Salón Municipal', categoria: 'musica', confirmado: true, destacado: true, detalle: 'Noche de gala con la Marimba Orquesta Ecos Manzaneros.', etiquetas: ['Entrada gratis', 'Traje formal'], invitacion: '12-baile-social' },
 
-  { id: 'futbol-u12-u14', fecha: '2027-01-13', hora: '09:00', titulo: 'Fútbol U12 y U14', lugar: 'Estadio Municipal', categoria: 'deporte', confirmado: true, detalle: 'Academia José Aguilar (Calancha), aldea Monterrico, aldea El Pumpo, San Miguel Jr. y aldea Cacahuito.' },
+  { id: 'futbol-u12-u14', fecha: '2027-01-13', hora: '09:00', titulo: 'Fútbol U12 y U14', lugar: 'Estadio Municipal', categoria: 'deporte', confirmado: true, detalle: 'Academia José Aguilar (Calancha), aldea Monterrico, aldea El Pumpo, San Miguel Jr. y aldea Cacahuito.', invitacion: '13-futbol-u12-y-u14' },
   { id: 'hipico', fecha: '2027-01-13', hora: '10:00', titulo: 'Tradicional Desfile Hípico', lugar: 'Salida: El Trébol (La Crucita)', categoria: 'hipico', confirmado: true, destacado: true, detalle: 'Recorre la calle principal hacia barrio El Calvario y la Colonia Castillo, y termina frente a la escuela federal. Cuadras y caballistas: confirmar participación al 5525 4914. No se permiten armas largas.', invitacion: '13-desfile-hipico' },
   { id: 'rodeo-1', fecha: '2027-01-13', hora: '17:00', titulo: 'Rodeos MTN y Ganadería FJB', lugar: 'Coliseo Municipal', categoria: 'hipico', confirmado: true, detalle: 'Primera de dos tardes de rodeo.', invitacion: '13-rodeo' },
   { id: 'fm-zacapa', fecha: '2027-01-13', hora: '20:00', titulo: 'Baile con FM de Zacapa', lugar: 'Salón Municipal', categoria: 'musica', confirmado: true, detalle: 'Taxisco, ¡todos a bailar!', etiquetas: ['Entrada gratis'], invitacion: '13-fm-de-zacapa' },
 
   { id: 'rodeo-2', fecha: '2027-01-14', hora: '17:00', titulo: 'Rodeos MTN y Ganadería FJB · Segunda fecha', lugar: 'Coliseo Municipal', categoria: 'hipico', confirmado: true, detalle: 'Vuelve el rodeo al Coliseo Municipal.', invitacion: '14-rodeo' },
-  { id: 'baloncesto', fecha: '2027-01-14', hora: '18:00', titulo: 'Cuadrangular de Baloncesto masculino', lugar: 'Salón Municipal', categoria: 'deporte', confirmado: true, detalle: 'Cimarrones (Taxisco), Brujos (Guazacapán), Monterrico (Taxisco) y Pillos (Barberena).' },
+  { id: 'baloncesto', fecha: '2027-01-14', hora: '18:00', titulo: 'Cuadrangular de Baloncesto masculino', lugar: 'Salón Municipal', categoria: 'deporte', confirmado: true, detalle: 'Cimarrones (Taxisco), Brujos (Guazacapán), Monterrico (Taxisco) y Pillos (Barberena).', invitacion: '14-baloncesto' },
 
   { id: 'alborada', fecha: '2027-01-15', hora: '04:00', titulo: 'Alborada con marimba y juegos pirotécnicos', lugar: 'Atrio de la iglesia', categoria: 'fe', confirmado: false },
   { id: 'misa-solemne', fecha: '2027-01-15', hora: '10:00', titulo: 'Misa solemne en honor al Santo Patrono', lugar: 'Iglesia parroquial', categoria: 'fe', confirmado: false, detalle: 'El mero día de la feria titular: Taxisco se reúne en fe y gratitud.' },
@@ -80,7 +80,12 @@ export const HAY_PENDIENTES = EVENTOS.some((e) => !e.confirmado)
 
 /** Invitaciones oficiales listas para compartir (public/invitaciones) */
 export const INVITACIONES: { archivo: string; titulo: string; fecha: string }[] = [
+  { archivo: '12-al-14-deportes', titulo: 'Deportes · Taxisco se pone la camiseta', fecha: '12 al 14 de enero' },
+  { archivo: '12-al-14-programa-deportivo', titulo: 'Programa de Deportes', fecha: '12 al 14 de enero' },
+  { archivo: '12-copa-12', titulo: 'Cuadrangular Copa 12', fecha: '12 de enero' },
+  { archivo: '12-tiro-con-arco', titulo: 'Tiro con Arco', fecha: '12 de enero' },
   { archivo: '12-baile-social', titulo: 'Baile Social', fecha: '12 de enero' },
+  { archivo: '13-futbol-u12-y-u14', titulo: 'Fútbol U12 y U14', fecha: '13 de enero' },
   { archivo: '13-desfile-hipico', titulo: 'Desfile Hípico', fecha: '13 de enero' },
   { archivo: '13-desfile-hipico-taxisco-te-recibe', titulo: 'Desfile Hípico · Taxisco te recibe', fecha: '13 de enero' },
   { archivo: '13-desfile-hipico-cuadras', titulo: 'Desfile Hípico · Cuadras y caballistas', fecha: '13 de enero' },
@@ -90,6 +95,7 @@ export const INVITACIONES: { archivo: string; titulo: string; fecha: string }[] 
   { archivo: '13-y-14-rodeo', titulo: 'Rodeo · Alístate', fecha: '13 y 14 de enero' },
   { archivo: '13-y-14-rodeo-payasito', titulo: 'Rodeo · Risas y emoción', fecha: '13 y 14 de enero' },
   { archivo: '14-rodeo', titulo: 'Rodeo · Segunda fecha', fecha: '14 de enero' },
+  { archivo: '14-baloncesto', titulo: 'Cuadrangular de Baloncesto', fecha: '14 de enero' },
   { archivo: '15-hermanos-rosario', titulo: 'Los Hermanos Rosario', fecha: '15 de enero' },
   { archivo: '16-desfile-tradiciones', titulo: 'Desfile de las Tradiciones', fecha: '16 de enero' },
   { archivo: '16-artistas-invitados', titulo: 'Desfile · Artistas e invitados', fecha: '16 de enero' },
