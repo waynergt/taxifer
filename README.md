@@ -14,7 +14,7 @@ npm run dev
 | Fechas, lema, redes                     | `src/data/feria.ts` → `FERIA` |
 | Actividades del programa                | `src/data/feria.ts` → `EVENTOS` (`confirmado: true` al confirmarse; web y revista se actualizan solas) |
 | Invitaciones oficiales (galería)        | `public/invitaciones/` + `INVITACIONES` en `src/data/feria.ts` |
-| Videos de Inicio (Muy pronto, Desfile Hípico) | `public/videos/<nombre>-vertical` y `-horizontal`, en `.mp4` y `.webp` (portada) |
+| Videos de Inicio (Muy pronto, Desfile Hípico y su recorrido) | `public/videos/<nombre>-vertical` y `-horizontal`, en `.mp4` y `.webp` (portada) |
 | Páginas de la revista                   | `src/magazine/Paginas.tsx` (los textos `[entre corchetes]` son pendientes) |
 | Logos                                   | `src/components/logos/` (Sticker 3D con iglesia = principal; `Iglesia.tsx`; `EscudoTrazo.tsx` = escudo municipal en línea) |
 | Textos de las publicaciones             | `src/data/publicidad.ts` (títulos de cada post, pie “Administración 2024 — 2028”) |

@@ -181,10 +181,16 @@ export default function Inicio() {
           </Revelar>
           <VideoFeria nombre="desfile-hipico" descripcion="Video de invitación al Desfile Hípico Taxifer 2027: miércoles 13 de enero, 10:00 a. m., de El Trébol (La Crucita) a la Escuela Federal" boton="bg-noche text-white" />
         </div>
-        <div className="relative mx-auto mt-20 max-w-6xl px-4">
+        <div className="relative mx-auto mt-20 max-w-6xl px-4 text-center">
           <Revelar>
-            <img src="/eventos/recorrido-desfile-hipico.webp" alt="Mapa del recorrido: inicio en El Trébol (La Crucita), iglesia parroquial, Municipalidad, mercado municipal, Centro de Salud y fin en la escuela federal" width={1600} height={900} loading="lazy" className="h-auto w-full rounded-2xl sm:rounded-[2rem]" />
-            <ol className="mt-6 grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
+            <h3 className="font-display text-4xl font-black leading-[0.95] tracking-tight sm:text-5xl">
+              ¿Por dónde
+              <span className="mt-1 block -rotate-2 font-script text-5xl font-normal text-naranja sm:text-6xl">pasa el desfile?</span>
+            </h3>
+          </Revelar>
+          <VideoFeria nombre="recorrido-hipico" descripcion="Video con el mapa del recorrido del Desfile Hípico: inicio en El Trébol (La Crucita), iglesia parroquial, Municipalidad, Mercado Municipal, Colonia Castillo, Centro de Salud y fin en la Escuela Federal" boton="bg-noche text-white" />
+          <Revelar>
+            <ol className="mt-12 text-left grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
               {['El Trébol (La Crucita)', 'Calle principal hacia barrio El Calvario', 'Colonia Castillo', 'Escuela federal'].map((t, i, l) => (
                 <li key={t} className="flex items-center gap-3">
                   <span className={`grid size-10 shrink-0 place-items-center rounded-full font-display font-black ${i === 0 || i === l.length - 1 ? 'bg-sol' : 'bg-noche text-white'}`}>{i === l.length - 1 ? <Flag size={18} /> : i + 1}</span>
