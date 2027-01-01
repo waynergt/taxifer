@@ -9,8 +9,8 @@ const LINKS = [
   { to: '/', txt: 'Inicio' },
   { to: '/programa', txt: 'Programa' },
   { to: '/programa-religioso', txt: 'Programa religioso' },
+  { to: '/galeria', txt: 'Galería' },
   { to: '/revista', txt: 'Revista' },
-  { to: '/publicidad', txt: 'Publicidad' },
 ]
 
 export function Navbar() {

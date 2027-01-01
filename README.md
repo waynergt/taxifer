@@ -17,6 +17,7 @@ npm run dev
 | Imágenes de los dos programas           | `public/invitaciones/programa-…` + `IMAGENES_GENERAL` e `IMAGENES_RELIGIOSO` en `src/data/feria.ts` |
 | Invitaciones oficiales (galería)        | `public/invitaciones/` + `INVITACIONES` en `src/data/feria.ts` |
 | Videos de Inicio (Muy pronto, Desfile Hípico y su recorrido) | `public/videos/<nombre>-vertical` y `-horizontal`, en `.mp4` y `.webp` (portada) |
+| Publicar la revista (hoy dice “Muy pronto”) | `src/data/feria.ts` → `REVISTA_LISTA: true` |
 | Páginas de la revista                   | `src/magazine/Paginas.tsx` (los textos `[entre corchetes]` son pendientes) |
 | Logos                                   | `src/components/logos/` (Sticker 3D con iglesia = principal; `Iglesia.tsx`; `EscudoTrazo.tsx` = escudo municipal en línea) |
 | Textos de las publicaciones             | `src/data/publicidad.ts` (títulos de cada post, pie “Administración 2024 — 2028”) |
@@ -24,8 +25,8 @@ npm run dev
 | Colores y tipografías                   | `src/index.css` → `@theme` |
 
 ## Páginas
-- `/` Inicio · `/programa` Programa interactivo (filtros + “Agendar” .ics) · `/programa-religioso` Programa religioso, día por día · `/revista` Revista flipbook · `/publicidad` Kit de posts por actividad (PNG / .zip, 4:5 · 1:1 · 9:16)
-- El manual de marca (`src/pages/Marca.tsx`) se conserva en el código, pero no está publicado en la web
+- `/` Inicio · `/programa` Programa interactivo (filtros + “Agendar” .ics) · `/programa-religioso` Programa religioso, día por día · `/revista` Revista flipbook · `/galeria` Galería (hoy dice “Muy pronto”, `src/pages/GaleriaPronto.tsx`)
+- El manual de marca (`src/pages/Marca.tsx`) y el kit de publicidad (`src/pages/Publicidad.tsx`) se conservan en el código, pero no están publicados en la web
 
 ## Imagen al compartir el link
 Al pegar el link en WhatsApp/Facebook/X aparece `public/og-taxifer2027.png` (1200×630).

@@ -4,8 +4,9 @@ import { ArrowRight, BookOpen, CalendarDays, Church, Crown, Download, Flag, MapP
 import LogoSticker from '../components/logos/LogoSticker'
 import { Confeti, CuentaRegresiva, Inclinar, Marquesina, PapelPicado, Revelar, TituloSeccion } from '../components/ui'
 import GaleriaInvitaciones from '../components/Invitaciones'
+import { PortadaRevista } from '../components/PortadaRevista'
 import { PARROQUIA } from '../data/religioso'
-import { EVENTOS, FECHAS, FERIA, CATEGORIAS, HAY_PENDIENTES, infoDia, hora12 } from '../data/feria'
+import { EVENTOS, FECHAS, FERIA, CATEGORIAS, HAY_PENDIENTES, REVISTA_LISTA, infoDia, hora12 } from '../data/feria'
 import type { ReactNode } from 'react'
 
 export function Herradura({ className = '' }: { className?: string }) {
@@ -72,8 +73,8 @@ export default function Inicio() {
             <Link to="/programa" className="group inline-flex items-center justify-center gap-2 rounded-full bg-sol px-8 py-4 font-display font-black text-noche shadow-[0_6px_0_#c98a00] transition-transform hover:-translate-y-1 active:translate-y-1 active:shadow-none">
               Ver programa <ArrowRight className="transition-transform group-hover:translate-x-1" />
             </Link>
-            <Link to="/revista" className="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 px-8 py-4 font-display font-black ring-2 ring-white/30 backdrop-blur transition-colors hover:bg-white/20">
-              <BookOpen /> Revista digital
+            <Link to={REVISTA_LISTA ? '/revista' : '/programa-religioso'} className="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 px-8 py-4 font-display font-black ring-2 ring-white/30 backdrop-blur transition-colors hover:bg-white/20">
+              {REVISTA_LISTA ? <><BookOpen /> Revista digital</> : <><Church /> Programa religioso</>}
             </Link>
           </div>
         </div>
@@ -370,27 +371,22 @@ export default function Inicio() {
       <section className="relative py-24 sm:py-32 overflow-hidden">
         <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 md:grid-cols-2">
           <Revelar>
-            <div className="relative mx-auto w-64 sm:w-80 [perspective:1400px]">
-              <div className="relative aspect-[3/4] rounded-r-2xl rounded-l-md bg-gradient-to-br from-noche-3 via-morado to-fucsia shadow-[30px_40px_60px_rgba(0,0,0,0.5)] [transform:rotateY(-22deg)_rotateX(6deg)] transition-transform duration-700 hover:[transform:rotateY(-6deg)_rotateX(2deg)] overflow-hidden">
-                <div className="absolute inset-y-0 left-0 w-3 bg-black/30" />
-                <div className="absolute inset-x-0 top-0 h-2 franja" />
-                <div className="p-5 pt-8 text-center">
-                  <p className="text-[0.6rem] font-bold uppercase tracking-[0.35em] text-sol">Revista oficial</p>
-                  <LogoSticker className="w-full mt-2" capas={10} />
-                  <p className="mt-4 font-serif italic text-white/90">Edición de feria {FERIA.anio}</p>
-                </div>
-                <div className="absolute bottom-0 inset-x-0 h-1/3 bg-[radial-gradient(80%_100%_at_50%_100%,#ffc93c88,transparent)]" />
-              </div>
-            </div>
+            <PortadaRevista />
           </Revelar>
           <Revelar delay={150}>
             <TituloSeccionIzq />
             <p className="mt-6 text-lg text-white/75 max-w-md">
-              Historia, fe, el desfile hípico, la reina, el programa completo y el gran concierto. Hojéala como una revista de verdad, desde tu teléfono.
+              {REVISTA_LISTA
+                ? 'Historia, fe, el desfile hípico, la reina, el programa completo y el gran concierto. Hojéala como una revista de verdad, desde tu teléfono.'
+                : 'Historia, fe, el desfile hípico y el gran concierto, para hojear como una revista de verdad desde tu teléfono.'}
             </p>
-            <Link to="/revista" className="mt-8 inline-flex items-center gap-2 rounded-full bg-fucsia px-8 py-4 font-display font-black shadow-[0_6px_0_#9b1452] hover:-translate-y-1 transition-transform">
-              <BookOpen /> Abrir revista
-            </Link>
+            {REVISTA_LISTA ? (
+              <Link to="/revista" className="mt-8 inline-flex items-center gap-2 rounded-full bg-fucsia px-8 py-4 font-display font-black shadow-[0_6px_0_#9b1452] hover:-translate-y-1 transition-transform">
+                <BookOpen /> Abrir revista
+              </Link>
+            ) : (
+              <p className="mt-8 inline-block -rotate-2 rounded-2xl bg-sol px-7 py-4 font-display text-2xl font-black text-noche shadow-[0_6px_0_#c98a00]">¡Muy pronto!</p>
+            )}
           </Revelar>
         </div>
       </section>

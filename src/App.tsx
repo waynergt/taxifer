@@ -4,8 +4,10 @@ import { Footer, Navbar } from './components/Layout'
 import Inicio from './pages/Inicio'
 import Programa from './pages/Programa'
 import ProgramaReligioso from './pages/ProgramaReligioso'
+import GaleriaPronto from './pages/GaleriaPronto'
 import Revista from './pages/Revista'
-import Publicidad from './pages/Publicidad'
+import RevistaPronto from './pages/RevistaPronto'
+import { REVISTA_LISTA } from './data/feria'
 
 function ArribaAlCambiar() {
   const { pathname } = useLocation()
@@ -25,8 +27,8 @@ export default function App() {
           <Route path="/" element={<Inicio />} />
           <Route path="/programa" element={<Programa />} />
           <Route path="/programa-religioso" element={<ProgramaReligioso />} />
-          <Route path="/revista" element={<Revista />} />
-          <Route path="/publicidad" element={<Publicidad />} />
+          <Route path="/revista" element={REVISTA_LISTA ? <Revista /> : <RevistaPronto />} />
+          <Route path="/galeria" element={<GaleriaPronto />} />
           <Route path="*" element={<Inicio />} />
         </Routes>
       </main>

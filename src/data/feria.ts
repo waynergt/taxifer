@@ -22,6 +22,9 @@ export const FERIA = {
   },
 }
 
+/** false = la web dice “Muy pronto” en lugar de la revista. Al terminarla, cambiar a true. */
+export const REVISTA_LISTA: boolean = false
+
 export type Categoria = 'fe' | 'hipico' | 'musica' | 'deporte' | 'cultura' | 'social'
 
 export const CATEGORIAS: Record<Categoria, { nombre: string; color: string; texto: string }> = {
