@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
-import { CalendarPlus, Clock, MapPin, Star, Ticket } from 'lucide-react'
-import { CATEGORIAS, EVENTOS, FECHAS, FERIA, HAY_PENDIENTES, descargarICS, hora12, infoDia, type Categoria } from '../data/feria'
-import { PapelPicado } from '../components/ui'
-import { VisorInvitacion } from '../components/Invitaciones'
+import { Link, useSearchParams } from 'react-router-dom'
+import { CalendarPlus, Church, Clock, MapPin, Star, Ticket } from 'lucide-react'
+import { CATEGORIAS, EVENTOS, FECHAS, FERIA, HAY_PENDIENTES, IMAGENES_GENERAL, descargarICS, hora12, infoDia, type Categoria } from '../data/feria'
+import { PapelPicado, TituloSeccion } from '../components/ui'
+import { CambioPrograma } from '../components/CambioPrograma'
+import GaleriaInvitaciones, { VisorInvitacion } from '../components/Invitaciones'
 
 export default function Programa() {
   const [params, setParams] = useSearchParams()
@@ -44,6 +45,7 @@ export default function Programa() {
               Las actividades marcadas “Por confirmar” pueden cambiar
             </p>
           )}
+          <CambioPrograma />
         </div>
       </header>
 
@@ -152,10 +154,21 @@ export default function Programa() {
                     </li>
                   )
                 })}
+                {(cat === 'todas' || cat === 'fe') && (
+                  <li>
+                    <Link to={`/programa-religioso#dia-${d.num}`} className="inline-flex items-center gap-2 py-2 font-bold text-[#5b2bd0] underline underline-offset-4">
+                      <Church size={18} className="shrink-0" aria-hidden /> Eucaristías del {d.dia.toLowerCase()} {d.num}
+                    </Link>
+                  </li>
+                )}
               </ol>
             </div>
           )
         })}
+      </section>
+      <section className="bg-noche py-20 text-white sm:py-24">
+        <div className="px-4"><TituloSeccion etiqueta="Programa general" titulo="Para" script="compartir" /></div>
+        <GaleriaInvitaciones lista={IMAGENES_GENERAL} />
       </section>
       {invitacion && <VisorInvitacion archivo={invitacion} onCambiar={setInvitacion} onCerrar={() => setInvitacion(null)} />}
     </div>

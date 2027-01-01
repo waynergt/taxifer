@@ -13,6 +13,8 @@ npm run dev
 |-----------------------------------------|---------|
 | Fechas, lema, redes                     | `src/data/feria.ts` → `FERIA` |
 | Actividades del programa                | `src/data/feria.ts` → `EVENTOS` (`confirmado: true` al confirmarse; web y revista se actualizan solas) |
+| Programa religioso (Eucaristías y albas) | `src/data/religioso.ts` (los actos principales van también en `EVENTOS`) |
+| Imágenes de los dos programas           | `public/invitaciones/programa-…` + `IMAGENES_GENERAL` e `IMAGENES_RELIGIOSO` en `src/data/feria.ts` |
 | Invitaciones oficiales (galería)        | `public/invitaciones/` + `INVITACIONES` en `src/data/feria.ts` |
 | Videos de Inicio (Muy pronto, Desfile Hípico y su recorrido) | `public/videos/<nombre>-vertical` y `-horizontal`, en `.mp4` y `.webp` (portada) |
 | Páginas de la revista                   | `src/magazine/Paginas.tsx` (los textos `[entre corchetes]` son pendientes) |
@@ -22,7 +24,7 @@ npm run dev
 | Colores y tipografías                   | `src/index.css` → `@theme` |
 
 ## Páginas
-- `/` Inicio · `/programa` Programa interactivo (filtros + “Agendar” .ics) · `/revista` Revista flipbook · `/publicidad` Kit de posts por actividad (PNG / .zip, 4:5 · 1:1 · 9:16)
+- `/` Inicio · `/programa` Programa interactivo (filtros + “Agendar” .ics) · `/programa-religioso` Programa religioso, día por día · `/revista` Revista flipbook · `/publicidad` Kit de posts por actividad (PNG / .zip, 4:5 · 1:1 · 9:16)
 - El manual de marca (`src/pages/Marca.tsx`) se conserva en el código, pero no está publicado en la web
 
 ## Imagen al compartir el link

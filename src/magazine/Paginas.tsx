@@ -3,7 +3,8 @@ import LogoSticker from '../components/logos/LogoSticker'
 import { PlacaMuni } from '../components/logos/LogoMuni'
 import LogoRueda from '../components/logos/LogoRueda'
 import { Herradura } from '../pages/Inicio'
-import { CATEGORIAS, EVENTOS, FECHAS, FERIA, hora12, infoDia } from '../data/feria'
+import { CATEGORIAS, EVENTOS, FECHAS, FERIA, HAY_PENDIENTES, hora12, infoDia } from '../data/feria'
+import { PARROQUIA } from '../data/religioso'
 
 /* Todas las medidas usan cqw (1% del ancho de la página) para que la revista
    se vea idéntica en teléfono, tablet o computadora. */
@@ -184,20 +185,13 @@ export const PAGINAS: { titulo: string; nodo: ReactNode }[] = [
       <Pagina className="bg-[radial-gradient(90%_60%_at_50%_30%,#3b2a8f,#141b4d_60%,#0a1033)] text-white" num={5} claro>
         <div className="flex h-full flex-col items-center p-[8cqw] text-center">
           <Kicker color="#7b3ff2">Fe y tradición</Kicker>
-          <div className="relative mt-[8cqw] h-[34cqw] w-[34cqw]">
-            {Array.from({ length: 24 }, (_, i) => (
-              <span key={i} className="absolute left-1/2 top-1/2 h-[17cqw] w-[0.6cqw] origin-top rounded-full bg-gradient-to-b from-sol to-transparent" style={{ rotate: `${i * 15}deg` }} />
-            ))}
-            <div className="absolute inset-[30%] rounded-full bg-sol/90 shadow-[0_0_8cqw_#ffc93c]" />
-            <div className="absolute left-1/2 top-[18%] h-[64%] w-[3.2cqw] -translate-x-1/2 rounded bg-noche" />
-            <div className="absolute left-[28%] top-[34%] h-[3.2cqw] w-[44%] rounded bg-noche" />
-          </div>
-          <p className="mt-[8cqw] font-script text-[8cqw] text-sol -rotate-2">15 de enero</p>
-          <h2 className="font-serif font-black text-[8.5cqw] leading-tight">Día del Santo Patrono</h2>
-          <p className="mt-[4cqw] text-[3.3cqw] leading-relaxed text-white/80">
-            El corazón de la feria es la fe. Desde la alborada con marimba y pólvora hasta la misa solemne, Taxisco honra a su patrono con la devoción que ha pasado de generación en generación.
+          <img src="/eventos/cruz.webp" alt="" width={560} height={796} className="mt-[3cqw] h-[29cqw] w-auto shrink-0 drop-shadow-[0_0_5cqw_rgba(255,201,60,0.45)]" />
+          <p className="mt-[2cqw] font-script text-[7cqw] text-sol -rotate-2">15 de enero</p>
+          <h2 className="font-serif font-black text-[7cqw] leading-tight text-balance">{PARROQUIA.honor}</h2>
+          <p className="mt-[3cqw] text-[3.1cqw] leading-relaxed text-white/80">
+            El corazón de la feria es la fe. Desde la alegre alborada de las 4:30 a. m. y la Eucaristía de las 9:00 a. m., presidida por Monseñor José Cayetano Parra Novo, <span className="whitespace-nowrap">O. P.,</span> hasta la Solemne Procesión de la noche, Taxisco honra a su Cristo Negro con la devoción que ha pasado de generación en generación.
           </p>
-          <p className="mt-[3cqw] text-[2.4cqw] text-white/50"><span className="rounded bg-white/10 px-[1cqw] italic">[Confirmar con la parroquia el nombre oficial de la advocación y horarios]</span></p>
+          <p className="mt-[2.5cqw] text-[2.8cqw] font-bold text-sol">{PARROQUIA.nombre}</p>
         </div>
       </Pagina>
     ),
@@ -290,7 +284,6 @@ export const PAGINAS: { titulo: string; nodo: ReactNode }[] = [
           <p className="font-script text-[7cqw] text-turquesa -rotate-2">Programa de</p>
           <h2 className="-mt-[1cqw] mb-[5cqw] font-display font-black uppercase text-[9cqw] leading-none text-noche">Actividades</h2>
           <ProgramaDias fechas={FECHAS.slice(0, 2)} />
-          <img src="/invitaciones/12-baile-social.webp" alt="Invitación al Baile Social" className="mx-auto mt-[4cqw] w-[24cqw] rounded-[2cqw]" />
         </div>
       </Pagina>
     ),
@@ -304,9 +297,9 @@ export const PAGINAS: { titulo: string; nodo: ReactNode }[] = [
         <div className="h-[1.6cqw] franja" />
         <div className="p-[7cqw]">
           <ProgramaDias fechas={FECHAS.slice(2, 4)} />
-          <div className="mt-[4cqw] flex justify-center gap-[5cqw]">
-            <img src="/invitaciones/13-desfile-hipico.webp" alt="Invitación al Desfile Hípico" className="w-[24cqw] rounded-[2cqw]" />
-            <img src="/invitaciones/13-y-14-rodeo.webp" alt="Invitación al rodeo" className="w-[24cqw] rounded-[2cqw]" />
+          <div className="mt-[3.5cqw] flex justify-center gap-[5cqw]">
+            <img src="/invitaciones/13-desfile-hipico.webp" alt="Invitación al Desfile Hípico" className="w-[19cqw] rounded-[2cqw]" />
+            <img src="/invitaciones/13-y-14-rodeo.webp" alt="Invitación al rodeo" className="w-[19cqw] rounded-[2cqw]" />
           </div>
         </div>
       </Pagina>
@@ -319,11 +312,11 @@ export const PAGINAS: { titulo: string; nodo: ReactNode }[] = [
     nodo: (
       <Pagina className="bg-white" num={11}>
         <div className="h-[1.6cqw] franja" />
-        <div className="p-[7cqw]">
+        <div className="px-[7cqw] pt-[5cqw]">
           <ProgramaDias fechas={FECHAS.slice(4)} />
-          <p className="mt-[3cqw] rounded-[2cqw] bg-crema p-[2.4cqw] text-[2.4cqw] text-noche/70">
+          {HAY_PENDIENTES && <p className="mt-[3cqw] rounded-[2cqw] bg-crema p-[2.4cqw] text-[2.4cqw] text-noche/70">
             * Actividad por confirmar. Consulta la versión actualizada en la web oficial de Taxifer {FERIA.anio}.
-          </p>
+          </p>}
         </div>
       </Pagina>
     ),

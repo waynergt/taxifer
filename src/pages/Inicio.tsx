@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen, CalendarDays, Church, Crown, Download, Flag, MapP
 import LogoSticker from '../components/logos/LogoSticker'
 import { Confeti, CuentaRegresiva, Inclinar, Marquesina, PapelPicado, Revelar, TituloSeccion } from '../components/ui'
 import GaleriaInvitaciones from '../components/Invitaciones'
+import { PARROQUIA } from '../data/religioso'
 import { EVENTOS, FECHAS, FERIA, CATEGORIAS, HAY_PENDIENTES, infoDia, hora12 } from '../data/feria'
 import type { ReactNode } from 'react'
 
@@ -80,7 +81,7 @@ export default function Inicio() {
 
       {/* ================= MARQUESINA ================= */}
       <div className="relative z-10 -mt-8 -rotate-2 bg-fucsia py-4 text-2xl sm:text-4xl shadow-2xl">
-        <Marquesina items={['Los Hermanos Rosario', 'Desfile hípico', 'Banda Vega', 'Rodeos MTN', 'Luz Alvarado', 'FM de Zacapa', 'Ecos Manzaneros', 'Los Jhosse Lora', 'Lalo Tzul', 'Tradiciones taxistecas']} />
+        <Marquesina items={['Los Hermanos Rosario', 'Desfile hípico', 'Banda Vega', 'Rodeos MTN', 'Luz Alvarado', 'FM de Zacapa', 'Ecos Manzaneros', 'Sonora Sensación', 'Los Jhosse Lora', 'Lalo Tzul', 'Tradiciones taxistecas']} />
       </div>
       <div className="relative -mt-2 rotate-1 bg-sol py-3 text-xl sm:text-2xl text-noche">
         <Marquesina items={['Taxifer 2027', '11 — 16 de enero', 'Taxisco, Santa Rosa', '¡Te esperamos!']} />
@@ -259,6 +260,35 @@ export default function Inicio() {
         </div>
       </section>
 
+      {/* ================= PROGRAMA RELIGIOSO ================= */}
+      <section className="relative overflow-hidden bg-crema py-24 text-noche sm:py-32">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 md:grid-cols-2">
+          <Revelar>
+            <h2>
+              <span className="block -rotate-2 font-script text-5xl text-morado sm:text-6xl">Programa </span>
+              <span className="mt-1 block font-display text-[min(3rem,11.5vw)] font-black uppercase leading-none tracking-tight sm:text-5xl lg:text-6xl">Religioso</span>
+            </h2>
+            <p className="mt-6 max-w-md text-lg">Del 1 al 16 de enero, en honor al <b>{PARROQUIA.honor}</b>.</p>
+            <ol className="mt-6 divide-y divide-noche/15">
+              {EVENTOS.filter((e) => ['inauguracion', 'procesion-12', 'misa-solemne', 'procesion-15'].includes(e.id)).map((e) => (
+                <li key={e.id} className="grid grid-cols-[6rem_1fr] gap-4 py-4">
+                  <span className="font-display font-black leading-tight text-[#5b2bd0]">{infoDia(e.fecha).corto} {infoDia(e.fecha).num}<span className="block whitespace-nowrap font-sans text-sm font-bold">{hora12(e.hora)}</span></span>
+                  <b className="leading-snug">{e.titulo}</b>
+                </li>
+              ))}
+            </ol>
+            <Link to="/programa-religioso" className="mt-8 inline-flex items-center gap-2 rounded-full bg-morado px-8 py-4 font-display font-black text-white shadow-[0_6px_0_#3d1a8f] transition-transform hover:-translate-y-1">
+              Ver día por día <ArrowRight />
+            </Link>
+          </Revelar>
+          <Revelar delay={150}>
+            <Link to="/programa-religioso" className="group block">
+              <img src="/invitaciones/programa-religioso-0-portada.webp" alt="Programa religioso, del 1 al 16 de enero, Parroquia San Miguel Arcángel" width={1000} height={1250} loading="lazy" className="mx-auto h-auto w-full max-w-md rounded-[2rem] shadow-[0_24px_50px_rgba(10,16,51,0.3)] transition-transform group-hover:-translate-y-1" />
+            </Link>
+          </Revelar>
+        </div>
+      </section>
+
       {/* ================= 16 DE ENERO · TAXISTECOS AUSENTES ================= */}
       <section className="relative overflow-hidden bg-gradient-to-br from-cielo to-[#1f2870] py-24 sm:py-32">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 md:grid-cols-2">
@@ -296,8 +326,8 @@ export default function Inicio() {
       <section className="relative pb-24 sm:pb-32">
         <div className="mx-auto max-w-6xl px-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {([
-            [<Crown key="c" />, 'Coronación', 'Elección de la Reina Taxifer 2027', 'from-sol to-naranja', 'text-noche'],
-            [<Church key="ch" />, 'Fe y tradición', 'Alborada, misa solemne y devoción', 'from-morado to-cielo', 'text-white'],
+            [<Crown key="c" />, 'Coronación', 'Señoritas Taxifer 2027 y baile con la Sonora Sensación, entrada gratis', 'from-sol to-naranja', 'text-noche'],
+            [<Church key="ch" />, 'Fe y tradición', 'Procesiones, alborada y Santa Eucaristía', 'from-morado to-cielo', 'text-white'],
             [<Trophy key="t" />, 'Deportes', 'Copa 12, fútbol U12 y U14, tiro con arco y baloncesto', 'from-turquesa to-cielo', 'text-noche'],
             [<Music key="b" />, 'Bailes', 'Ecos Manzaneros y FM de Zacapa, entrada gratis', 'from-fucsia to-naranja', 'text-white'],
           ] as [ReactNode, string, string, string, string][]).map(([icono, t, d, grad, txt], i) => (

@@ -30,7 +30,9 @@ export interface DatosPost {
 }
 
 const TITULOS: Record<string, [string, string]> = {
-  coronacion: ['Elección y coronación', 'Reina Taxifer 2027'],
+  inauguracion: ['Con la Santa Eucaristía', 'Inauguración de Feria'],
+  coronacion: ['Coronación de las', 'Señoritas Taxifer 2027'],
+  'procesion-12': ['Réplica del Santo Cristo', 'Solemne Procesión'],
   hipico: ['Tradicional', 'Desfile Hípico'],
   'rodeo-1': ['La leyenda del', 'Rodeo MTN y FJB'],
   'copa-12': ['Cuadrangular', 'Copa 12'],
@@ -40,8 +42,11 @@ const TITULOS: Record<string, [string, string]> = {
   baloncesto: ['Cuadrangular', 'Baloncesto'],
   'fm-zacapa': ['Todos a bailar con', 'FM de Zacapa'],
   'rodeo-2': ['Segunda fecha', 'Rodeo MTN y FJB'],
-  alborada: ['Al Santo Patrono', 'Alborada'],
-  'misa-solemne': ['Día principal', 'Misa Solemne'],
+  'exposicion-14': ['Programa religioso', 'Exposición del Santísimo'],
+  alborada: ['Al Santo Cristo de Taxisco', 'Alegre Alborada'],
+  laudes: ['El mero día', 'Rezo de Laudes'],
+  'misa-solemne': ['Con Monseñor Parra Novo', 'Santa Eucaristía'],
+  'procesion-15': ['Santa Eucaristía y', 'Solemne Procesión'],
   'hermanos-rosario': ['Concierto internacional', 'Los Hermanos Rosario'],
   'desfile-tradiciones': ['Primer desfile de las', 'Tradiciones Taxistecas'],
   'aparatos-apoyo': ['Con cariño', 'Entrega de Aparatos de Apoyo'],
@@ -96,8 +101,8 @@ export const POSTS_BASE: DatosPost[] = [
     dia: '11',
     diaSemana: 'Lunes',
     mes: 'Enero',
-    hora: 'Muy pronto',
-    lugar: 'Taxisco, Santa Rosa',
+    hora: '19:00 Hrs.',
+    lugar: 'Salón Municipal',
   },
 ]
 

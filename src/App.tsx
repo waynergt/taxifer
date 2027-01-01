@@ -3,6 +3,7 @@ import { Route, Routes, useLocation } from 'react-router-dom'
 import { Footer, Navbar } from './components/Layout'
 import Inicio from './pages/Inicio'
 import Programa from './pages/Programa'
+import ProgramaReligioso from './pages/ProgramaReligioso'
 import Revista from './pages/Revista'
 import Publicidad from './pages/Publicidad'
 
@@ -23,6 +24,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Inicio />} />
           <Route path="/programa" element={<Programa />} />
+          <Route path="/programa-religioso" element={<ProgramaReligioso />} />
           <Route path="/revista" element={<Revista />} />
           <Route path="/publicidad" element={<Publicidad />} />
           <Route path="*" element={<Inicio />} />

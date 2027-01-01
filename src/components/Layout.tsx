@@ -8,6 +8,7 @@ import { FERIA } from '../data/feria'
 const LINKS = [
   { to: '/', txt: 'Inicio' },
   { to: '/programa', txt: 'Programa' },
+  { to: '/programa-religioso', txt: 'Programa religioso' },
   { to: '/revista', txt: 'Revista' },
   { to: '/publicidad', txt: 'Publicidad' },
 ]
@@ -35,7 +36,7 @@ export function Navbar() {
           <LogoSticker className="h-13 sm:h-[4.25rem] w-auto" capas={8} iglesia={false} />
         </Link>
 
-        <ul className="hidden md:flex items-center gap-1 rounded-full bg-white/5 p-1.5 ring-1 ring-white/10">
+        <ul className="hidden lg:flex items-center gap-1 rounded-full bg-white/5 p-1.5 ring-1 ring-white/10">
           {LINKS.map((l) => (
             <li key={l.to}>
               <NavLink
@@ -54,14 +55,14 @@ export function Navbar() {
         <div className="flex items-center gap-4">
         <FirmaMuni />
 
-        <button className="md:hidden rounded-xl bg-white/10 p-2.5" onClick={() => setAbierto((v) => !v)} aria-label="Menú" aria-expanded={abierto}>
+        <button className="lg:hidden rounded-xl bg-white/10 p-2.5" onClick={() => setAbierto((v) => !v)} aria-label="Menú" aria-expanded={abierto}>
           {abierto ? <X /> : <Menu />}
         </button>
         </div>
       </nav>
 
       {abierto && (
-        <ul className="md:hidden px-4 pb-6 space-y-2 anim-entrar">
+        <ul className="lg:hidden px-4 pb-6 space-y-2 anim-entrar">
           {LINKS.map((l, i) => (
             <li key={l.to}>
               <NavLink
